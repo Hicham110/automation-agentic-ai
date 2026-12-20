@@ -1,0 +1,863 @@
+{
+  "contexte": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+  "question": "Prépare un bilan pédagogique global des trois cours. Compare les documents, le planning TP8 et le scan, les conflits du lundi et du mardi et les mesures de salle.",
+  "plan": {
+    "agents": [
+      "document",
+      "planning",
+      "ocr",
+      "sensor"
+    ],
+    "routes": {
+      "document": "cf160081-9e8d-4bcd-94c4-51306522144d",
+      "planning": "dfbbfb0e-917c-4ff7-a052-4305ec174d15",
+      "ocr": "70dc3a44-b886-4f15-b1c6-554578026c62",
+      "sensor": "4354644d-169c-4c33-b6c7-5c69fad4ed02"
+    },
+    "modele": "Règles locales",
+    "erreur": null,
+    "categorie": "pédagogique",
+    "sensible": false,
+    "cours": [
+      "AI Agentic",
+      "Machine Learning",
+      "Deep Learning"
+    ],
+    "jours": [
+      "lundi",
+      "mardi"
+    ],
+    "volume": true,
+    "global_": true
+  },
+  "contrat": {
+    "id": "20c271f7-0dd2-4480-b211-66712fc56336",
+    "offres": [
+      {
+        "agent": "document",
+        "cout": 3,
+        "minutes": 2,
+        "vision": true,
+        "structure": false,
+        "disponible": true,
+        "motif": "Horaires structurés non garantis"
+      },
+      {
+        "agent": "ocr",
+        "cout": 5,
+        "minutes": 2,
+        "vision": true,
+        "structure": true,
+        "disponible": true,
+        "motif": "OCR et structuration garantis"
+      },
+      {
+        "agent": "planning",
+        "cout": 2,
+        "minutes": 1,
+        "vision": false,
+        "structure": false,
+        "disponible": true,
+        "motif": "Aucune compétence OCR"
+      }
+    ],
+    "attribution": "ocr",
+    "livraison": "donnees.ocr",
+    "statut": "terminé"
+  },
+  "messages": [
+    {
+      "messageId": "20c271f7-0dd2-4480-b211-66712fc56336",
+      "sender": "supervisor",
+      "receiver": "document,ocr,planning",
+      "performative": "CFP",
+      "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+      "correlationId": "20c271f7-0dd2-4480-b211-66712fc56336",
+      "content": "Extraire et structurer les horaires du scan",
+      "timestamp": "2026-12-20T19:22:22.578+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "35d6d335-2a20-4ff1-96a9-7968856cc5ea",
+      "sender": "document",
+      "receiver": "supervisor",
+      "performative": "PROPOSE",
+      "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+      "correlationId": "20c271f7-0dd2-4480-b211-66712fc56336",
+      "content": {
+        "agent": "document",
+        "cout": 3,
+        "minutes": 2,
+        "vision": true,
+        "structure": false,
+        "disponible": true
+      },
+      "timestamp": "2026-12-20T19:22:22.578+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "51aca739-9a70-430f-bbb5-356a01aea9df",
+      "sender": "ocr",
+      "receiver": "supervisor",
+      "performative": "PROPOSE",
+      "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+      "correlationId": "20c271f7-0dd2-4480-b211-66712fc56336",
+      "content": {
+        "agent": "ocr",
+        "cout": 5,
+        "minutes": 2,
+        "vision": true,
+        "structure": true,
+        "disponible": true
+      },
+      "timestamp": "2026-12-20T19:22:22.578+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "f330b7bb-0cbd-47e6-bc40-80bfb640a999",
+      "sender": "planning",
+      "receiver": "supervisor",
+      "performative": "PROPOSE",
+      "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+      "correlationId": "20c271f7-0dd2-4480-b211-66712fc56336",
+      "content": {
+        "agent": "planning",
+        "cout": 2,
+        "minutes": 1,
+        "vision": false,
+        "structure": false,
+        "disponible": true
+      },
+      "timestamp": "2026-12-20T19:22:22.578+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "2f68a9e5-4e4d-42bd-a440-ad7cee7685dc",
+      "sender": "supervisor",
+      "receiver": "document",
+      "performative": "REFUSE",
+      "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+      "correlationId": "20c271f7-0dd2-4480-b211-66712fc56336",
+      "content": "Horaires structurés non garantis",
+      "timestamp": "2026-12-20T19:22:22.579+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "5af563cf-3f3f-41f5-a796-c4e345dd167c",
+      "sender": "supervisor",
+      "receiver": "ocr",
+      "performative": "ACCEPT-PROPOSAL",
+      "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+      "correlationId": "20c271f7-0dd2-4480-b211-66712fc56336",
+      "content": "OCR et structuration garantis",
+      "timestamp": "2026-12-20T19:22:22.579+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "889a311a-8090-4585-993b-4a85cad9da9c",
+      "sender": "supervisor",
+      "receiver": "planning",
+      "performative": "REFUSE",
+      "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+      "correlationId": "20c271f7-0dd2-4480-b211-66712fc56336",
+      "content": "Aucune compétence OCR",
+      "timestamp": "2026-12-20T19:22:22.579+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "cf160081-9e8d-4bcd-94c4-51306522144d",
+      "sender": "supervisor",
+      "receiver": "document",
+      "performative": "REQUEST",
+      "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+      "correlationId": "cf160081-9e8d-4bcd-94c4-51306522144d",
+      "content": {
+        "taskId": "a8c06172-6fba-4dd1-a81c-ab6f74938f15",
+        "mode": "handoff",
+        "question": "Prépare un bilan pédagogique global des trois cours. Compare les documents, le planning TP8 et le scan, les conflits du lundi et du mardi et les mesures de salle.",
+        "format": "Passages cités et horaires documentaires"
+      },
+      "timestamp": "2026-12-20T19:22:22.579+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "dfbbfb0e-917c-4ff7-a052-4305ec174d15",
+      "sender": "supervisor",
+      "receiver": "planning",
+      "performative": "REQUEST",
+      "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+      "correlationId": "dfbbfb0e-917c-4ff7-a052-4305ec174d15",
+      "content": {
+        "taskId": "cef555d9-2b70-4240-8d46-efc0f80657ff",
+        "mode": "agent-as-a-tool",
+        "question": "Prépare un bilan pédagogique global des trois cours. Compare les documents, le planning TP8 et le scan, les conflits du lundi et du mardi et les mesures de salle.",
+        "format": "Volumes, total et conflits calculés"
+      },
+      "timestamp": "2026-12-20T19:22:22.579+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "70dc3a44-b886-4f15-b1c6-554578026c62",
+      "sender": "supervisor",
+      "receiver": "ocr",
+      "performative": "REQUEST",
+      "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+      "correlationId": "70dc3a44-b886-4f15-b1c6-554578026c62",
+      "content": {
+        "taskId": "629372b3-03ac-42a5-85df-7a5723dc1f3c",
+        "mode": "handoff",
+        "question": "Prépare un bilan pédagogique global des trois cours. Compare les documents, le planning TP8 et le scan, les conflits du lundi et du mardi et les mesures de salle.",
+        "format": "Texte brut, confiance et créneaux provisoires"
+      },
+      "timestamp": "2026-12-20T19:22:22.579+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "4354644d-169c-4c33-b6c7-5c69fad4ed02",
+      "sender": "supervisor",
+      "receiver": "sensor",
+      "performative": "REQUEST",
+      "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+      "correlationId": "4354644d-169c-4c33-b6c7-5c69fad4ed02",
+      "content": {
+        "taskId": "7565c937-3da7-4407-ab53-ad147b7a48bb",
+        "mode": "agent-as-a-tool",
+        "question": "Prépare un bilan pédagogique global des trois cours. Compare les documents, le planning TP8 et le scan, les conflits du lundi et du mardi et les mesures de salle.",
+        "format": "Constats datés pour la validation"
+      },
+      "timestamp": "2026-12-20T19:22:22.579+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "aadaa887-d93c-4886-9ee7-360ba9134a93",
+      "sender": "document",
+      "receiver": "supervisor",
+      "performative": "INFORM",
+      "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+      "correlationId": "cf160081-9e8d-4bcd-94c4-51306522144d",
+      "content": {
+        "taskId": "a8c06172-6fba-4dd1-a81c-ab6f74938f15",
+        "preuve": [
+          "Énoncé TP8 · p. 1",
+          "Énoncé TP8 · p. 1",
+          "Énoncé TP8 · p. 1"
+        ],
+        "resultat": "donnees.document"
+      },
+      "timestamp": "2026-12-20T19:22:22.619+00:00",
+      "status": "terminé"
+    },
+    {
+      "messageId": "876b8eaf-cc36-4e40-828c-084b0d1c96be",
+      "sender": "ocr",
+      "receiver": "supervisor",
+      "performative": "INFORM",
+      "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+      "correlationId": "70dc3a44-b886-4f15-b1c6-554578026c62",
+      "content": {
+        "taskId": "629372b3-03ac-42a5-85df-7a5723dc1f3c",
+        "preuve": "simulation.png · EXEMPLE FICTIF, annexe A absente",
+        "resultat": "donnees.ocr"
+      },
+      "timestamp": "2026-12-20T19:22:26.765+00:00",
+      "status": "terminé"
+    },
+    {
+      "messageId": "df395ee6-4b56-4c53-ad1d-d85dfedcf264",
+      "sender": "planning",
+      "receiver": "supervisor",
+      "performative": "INFORM",
+      "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+      "correlationId": "dfbbfb0e-917c-4ff7-a052-4305ec174d15",
+      "content": {
+        "taskId": "cef555d9-2b70-4240-8d46-efc0f80657ff",
+        "preuve": "TP8 · courses et schedule",
+        "resultat": "donnees.planning"
+      },
+      "timestamp": "2026-12-20T19:22:22.605+00:00",
+      "status": "terminé"
+    },
+    {
+      "messageId": "1153f31c-b3e1-48f3-90bf-fd1a5444e871",
+      "sender": "sensor",
+      "receiver": "supervisor",
+      "performative": "INFORM",
+      "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+      "correlationId": "4354644d-169c-4c33-b6c7-5c69fad4ed02",
+      "content": {
+        "taskId": "7565c937-3da7-4407-ab53-ad147b7a48bb",
+        "preuve": "Capteurs simulés · TP9 D.3",
+        "resultat": "donnees.sensor"
+      },
+      "timestamp": "2026-12-20T19:22:22.605+00:00",
+      "status": "terminé"
+    },
+    {
+      "messageId": "e868d63a-2bfd-44ff-9874-1f8116b70157",
+      "sender": "supervisor",
+      "receiver": "validation",
+      "performative": "REQUEST",
+      "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+      "correlationId": "e868d63a-2bfd-44ff-9874-1f8116b70157",
+      "content": {
+        "taskId": "15350c22-d1d1-4189-a570-9ea4a5326d3f",
+        "dependances": [
+          "document",
+          "planning",
+          "ocr",
+          "sensor"
+        ],
+        "format": "écarts et escalades"
+      },
+      "timestamp": "2026-12-20T19:22:26.766+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "272d81c0-ab92-4017-a7c1-9a2492226a66",
+      "sender": "validation",
+      "receiver": "supervisor",
+      "performative": "INFORM",
+      "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+      "correlationId": "e868d63a-2bfd-44ff-9874-1f8116b70157",
+      "content": {
+        "comparaison": [
+          {
+            "cours": "AI Agentic",
+            "tp8": "lundi 09:00–12:00",
+            "documents": [
+              {
+                "valeur": "lundi 09:00–12:00",
+                "source": "Énoncé TP8 · p. 1"
+              }
+            ],
+            "ocr": "lundi 09:00–12:00",
+            "statut": "À vérifier"
+          },
+          {
+            "cours": "Machine Learning",
+            "tp8": "lundi 10:00–12:00",
+            "documents": [
+              {
+                "valeur": "lundi 10:00–12:00",
+                "source": "Énoncé TP8 · p. 1"
+              }
+            ],
+            "ocr": "lundi 13:00–15:00",
+            "statut": "Divergence"
+          },
+          {
+            "cours": "Deep Learning",
+            "tp8": "mardi 14:00–17:00",
+            "documents": [
+              {
+                "valeur": "mardi 14:00–17:00",
+                "source": "Énoncé TP8 · p. 1"
+              }
+            ],
+            "ocr": "mardi 14:00–17:00",
+            "statut": "Concordance"
+          }
+        ],
+        "alertes": [
+          "AI Agentic · À vérifier : TP8 lundi 09:00–12:00, OCR lundi 09:00–12:00. Vérification humaine requise.",
+          "Machine Learning · Divergence : TP8 lundi 10:00–12:00, OCR lundi 13:00–15:00. Vérification humaine requise.",
+          "Occupation +4 personnes, CO₂ +250 ppm au-dessus du seuil de l’exercice. Bruit 76 dB, projecteur OFF. Créneaux provisoires à vérifier : lundi 09:00–12:00, lundi 13:00–15:00, mardi 14:00–17:00. Aucune salle reliée de façon certaine. Proposer un contrôle sur place."
+        ],
+        "erreurs": [],
+        "decision": "Validation humaine requise",
+        "modification": false
+      },
+      "timestamp": "2026-12-20T19:22:26.766+00:00",
+      "status": "terminé"
+    },
+    {
+      "messageId": "db852cd6-1017-4c9b-8487-d1b1aa1a64b9",
+      "sender": "supervisor",
+      "receiver": "reporter",
+      "performative": "REQUEST",
+      "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+      "correlationId": "db852cd6-1017-4c9b-8487-d1b1aa1a64b9",
+      "content": {
+        "taskId": "a1234c1f-2127-4e16-b0ff-d605a1fd8c59",
+        "format": "rapport sourcé",
+        "preuve": "donnees.validation"
+      },
+      "timestamp": "2026-12-20T19:22:26.766+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "26c338ec-d823-409e-bb5f-c1d592c200a3",
+      "sender": "reporter",
+      "receiver": "supervisor",
+      "performative": "INFORM",
+      "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+      "correlationId": "db852cd6-1017-4c9b-8487-d1b1aa1a64b9",
+      "content": {
+        "preuve": "rapport",
+        "format": "texte"
+      },
+      "timestamp": "2026-12-20T19:22:26.767+00:00",
+      "status": "terminé"
+    }
+  ],
+  "taches": {
+    "supervisor": {
+      "status": "collecté",
+      "source": "Règles locales"
+    },
+    "document": {
+      "status": "terminé",
+      "debut": "2026-12-20T19:22:22.583+00:00",
+      "fin": "2026-12-20T19:22:22.619+00:00",
+      "id": "a8c06172-6fba-4dd1-a81c-ab6f74938f15"
+    },
+    "ocr": {
+      "status": "terminé",
+      "debut": "2026-12-20T19:22:22.585+00:00",
+      "fin": "2026-12-20T19:22:26.765+00:00",
+      "id": "629372b3-03ac-42a5-85df-7a5723dc1f3c"
+    },
+    "planning": {
+      "status": "terminé",
+      "debut": "2026-12-20T19:22:22.604+00:00",
+      "fin": "2026-12-20T19:22:22.605+00:00",
+      "id": "cef555d9-2b70-4240-8d46-efc0f80657ff"
+    },
+    "sensor": {
+      "status": "terminé",
+      "debut": "2026-12-20T19:22:22.605+00:00",
+      "fin": "2026-12-20T19:22:22.605+00:00",
+      "id": "7565c937-3da7-4407-ab53-ad147b7a48bb"
+    },
+    "validation": {
+      "status": "terminé",
+      "fin": "2026-12-20T19:22:26.766+00:00"
+    },
+    "reporter": {
+      "status": "terminé",
+      "outils": [
+        "Report_Generator"
+      ],
+      "fin": "2026-12-20T19:22:26.767+00:00"
+    }
+  },
+  "donnees": {
+    "document": {
+      "passages": [
+        {
+          "source": "Énoncé TP8 · p. 1",
+          "version": 1,
+          "texte": "{\"course\": \"AI Agentic\", \"day\": \"Monday\", \"start\": 9, \"end\": 12}"
+        },
+        {
+          "source": "Énoncé TP8 · p. 1",
+          "version": 1,
+          "texte": "{\"course\": \"Machine Learning\", \"day\": \"Monday\", \"start\": 10, \"end\": 12}"
+        },
+        {
+          "source": "Énoncé TP8 · p. 1",
+          "version": 1,
+          "texte": "{\"course\": \"Deep Learning\", \"day\": \"Tuesday\", \"start\": 14, \"end\": 17}"
+        }
+      ],
+      "rows": [
+        {
+          "course": "AI Agentic",
+          "day": "lundi",
+          "start": "09:00",
+          "end": "12:00",
+          "confidence": 1,
+          "raw": "AI Agentic Monday 9:00 12:00",
+          "incertain": false,
+          "source": "Énoncé TP8 · p. 1"
+        },
+        {
+          "course": "Machine Learning",
+          "day": "lundi",
+          "start": "10:00",
+          "end": "12:00",
+          "confidence": 1,
+          "raw": "Machine Learning Monday 10:00 12:00",
+          "incertain": false,
+          "source": "Énoncé TP8 · p. 1"
+        },
+        {
+          "course": "Deep Learning",
+          "day": "mardi",
+          "start": "14:00",
+          "end": "17:00",
+          "confidence": 1,
+          "raw": "Deep Learning Tuesday 14:00 17:00",
+          "incertain": false,
+          "source": "Énoncé TP8 · p. 1"
+        }
+      ],
+      "etat": "documenté",
+      "a2a": {
+        "requete": {
+          "jsonrpc": "2.0",
+          "id": "b71606b5-0314-4d60-8b47-8406c317e376",
+          "method": "message/send",
+          "params": {
+            "message": {
+              "kind": "message",
+              "messageId": "58c0028a-eca3-41c1-a1aa-b5412e39a05e",
+              "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+              "role": "user",
+              "parts": [
+                {
+                  "kind": "data",
+                  "data": {
+                    "question": "Prépare un bilan pédagogique global des trois cours. Compare les documents, le planning TP8 et le scan, les conflits du lundi et du mardi et les mesures de salle.",
+                    "planning": true,
+                    "extraits": []
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "retour": {
+          "jsonrpc": "2.0",
+          "id": "b71606b5-0314-4d60-8b47-8406c317e376",
+          "result": {
+            "id": "6f77a743-a2f0-4829-abd6-e2f9d452006e",
+            "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+            "kind": "task",
+            "status": {
+              "state": "completed",
+              "timestamp": "2026-12-20T19:22:22.618+00:00"
+            },
+            "artifacts": [
+              {
+                "artifactId": "2134be8c-453b-4c1e-955c-6c4ab6759be1",
+                "name": "preuves_documentaires",
+                "parts": [
+                  {
+                    "kind": "data",
+                    "data": {
+                      "passages": [
+                        {
+                          "source": "Énoncé TP8 · p. 1",
+                          "version": 1,
+                          "texte": "{\"course\": \"AI Agentic\", \"day\": \"Monday\", \"start\": 9, \"end\": 12}"
+                        },
+                        {
+                          "source": "Énoncé TP8 · p. 1",
+                          "version": 1,
+                          "texte": "{\"course\": \"Machine Learning\", \"day\": \"Monday\", \"start\": 10, \"end\": 12}"
+                        },
+                        {
+                          "source": "Énoncé TP8 · p. 1",
+                          "version": 1,
+                          "texte": "{\"course\": \"Deep Learning\", \"day\": \"Tuesday\", \"start\": 14, \"end\": 17}"
+                        }
+                      ],
+                      "rows": [
+                        {
+                          "course": "AI Agentic",
+                          "day": "lundi",
+                          "start": "09:00",
+                          "end": "12:00",
+                          "confidence": 1,
+                          "raw": "AI Agentic Monday 9:00 12:00",
+                          "incertain": false,
+                          "source": "Énoncé TP8 · p. 1"
+                        },
+                        {
+                          "course": "Machine Learning",
+                          "day": "lundi",
+                          "start": "10:00",
+                          "end": "12:00",
+                          "confidence": 1,
+                          "raw": "Machine Learning Monday 10:00 12:00",
+                          "incertain": false,
+                          "source": "Énoncé TP8 · p. 1"
+                        },
+                        {
+                          "course": "Deep Learning",
+                          "day": "mardi",
+                          "start": "14:00",
+                          "end": "17:00",
+                          "confidence": 1,
+                          "raw": "Deep Learning Tuesday 14:00 17:00",
+                          "incertain": false,
+                          "source": "Énoncé TP8 · p. 1"
+                        }
+                      ],
+                      "etat": "documenté"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "url": "http://127.0.0.1:58036/a2a"
+      }
+    },
+    "ocr": {
+      "source": "simulation.png · EXEMPLE FICTIF, annexe A absente",
+      "raw": "PLANNING PROVISOIRE / SIMULATION TP9\nExemplefictif pour test OCR-hors annexe officielle\nCours Jour Debut Fin\nAl Agentic Monday 09:00 12:00\nMachine Learning Monday 13:00 15:00\nDeepLearning Tuesday 14:00 17:00",
+      "rows": [
+        {
+          "course": "AI Agentic",
+          "day": "lundi",
+          "start": "09:00",
+          "end": "12:00",
+          "confidence": 0.95,
+          "raw": "Al Agentic Monday 09:00 12:00",
+          "incertain": true
+        },
+        {
+          "course": "Machine Learning",
+          "day": "lundi",
+          "start": "13:00",
+          "end": "15:00",
+          "confidence": 0.984,
+          "raw": "Machine Learning Monday 13:00 15:00",
+          "incertain": false
+        },
+        {
+          "course": "Deep Learning",
+          "day": "mardi",
+          "start": "14:00",
+          "end": "17:00",
+          "confidence": 0.995,
+          "raw": "DeepLearning Tuesday 14:00 17:00",
+          "incertain": false
+        }
+      ],
+      "statut": "provisoire non validé",
+      "simulation": true
+    },
+    "planning": {
+      "volumes": {
+        "AI Agentic": 18.0,
+        "Machine Learning": 16.0,
+        "Deep Learning": 15.0
+      },
+      "total": 49.0,
+      "checks": [
+        {
+          "day": "lundi",
+          "count": 2,
+          "conflicts": [
+            {
+              "courses": [
+                "AI Agentic",
+                "Machine Learning"
+              ],
+              "start": 10,
+              "end": 12
+            }
+          ]
+        },
+        {
+          "day": "mardi",
+          "count": 1,
+          "conflicts": []
+        }
+      ],
+      "extrait": "AI Agentic · Master · 6 séances de 3 h = 18 h\nMachine Learning · Master · 8 séances de 2 h = 16 h\nDeep Learning · Master · 5 séances de 3 h = 15 h\nVolume horaire total : 49 h.\nLundi : AI Agentic et Machine Learning se chevauchent de 10 h à 12 h.\nMardi : aucun conflit.",
+      "trace": [
+        {
+          "outil": "Course_Search",
+          "entrees": {
+            "name": "AI Agentic"
+          },
+          "resultat": {
+            "name": "AI Agentic",
+            "sessions": 6,
+            "hours_per_session": 3,
+            "level": "Master"
+          }
+        },
+        {
+          "outil": "Calculator",
+          "entrees": {
+            "operation": "multiplication",
+            "a": 6,
+            "b": 3
+          },
+          "resultat": 18.0
+        },
+        {
+          "outil": "Course_Search",
+          "entrees": {
+            "name": "Machine Learning"
+          },
+          "resultat": {
+            "name": "Machine Learning",
+            "sessions": 8,
+            "hours_per_session": 2,
+            "level": "Master"
+          }
+        },
+        {
+          "outil": "Calculator",
+          "entrees": {
+            "operation": "multiplication",
+            "a": 8,
+            "b": 2
+          },
+          "resultat": 16.0
+        },
+        {
+          "outil": "Calculator",
+          "entrees": {
+            "operation": "addition",
+            "a": 18.0,
+            "b": 16.0
+          },
+          "resultat": 34.0
+        },
+        {
+          "outil": "Course_Search",
+          "entrees": {
+            "name": "Deep Learning"
+          },
+          "resultat": {
+            "name": "Deep Learning",
+            "sessions": 5,
+            "hours_per_session": 3,
+            "level": "Master"
+          }
+        },
+        {
+          "outil": "Calculator",
+          "entrees": {
+            "operation": "multiplication",
+            "a": 5,
+            "b": 3
+          },
+          "resultat": 15.0
+        },
+        {
+          "outil": "Calculator",
+          "entrees": {
+            "operation": "addition",
+            "a": 34.0,
+            "b": 15.0
+          },
+          "resultat": 49.0
+        },
+        {
+          "outil": "Schedule_Checker",
+          "entrees": {
+            "day": "lundi"
+          },
+          "resultat": {
+            "day": "lundi",
+            "count": 2,
+            "conflicts": [
+              {
+                "courses": [
+                  "AI Agentic",
+                  "Machine Learning"
+                ],
+                "start": 10,
+                "end": 12
+              }
+            ]
+          }
+        },
+        {
+          "outil": "Schedule_Checker",
+          "entrees": {
+            "day": "mardi"
+          },
+          "resultat": {
+            "day": "mardi",
+            "count": 1,
+            "conflicts": []
+          }
+        }
+      ],
+      "rows": [
+        {
+          "course": "AI Agentic",
+          "day": "lundi",
+          "start": "09:00",
+          "end": "12:00"
+        },
+        {
+          "course": "Machine Learning",
+          "day": "lundi",
+          "start": "10:00",
+          "end": "12:00"
+        },
+        {
+          "course": "Deep Learning",
+          "day": "mardi",
+          "start": "14:00",
+          "end": "17:00"
+        }
+      ],
+      "source": "TP8 · courses et schedule"
+    },
+    "sensor": {
+      "occupation": 34,
+      "capacite": 30,
+      "co2": 1250,
+      "seuil": 1000,
+      "bruit": 76,
+      "projecteur": "OFF",
+      "source": "Capteurs simulés · TP9 D.3",
+      "timestamp": "2026-12-20T19:22:22.605+00:00",
+      "constat": "Occupation +4 personnes, CO₂ +250 ppm au-dessus du seuil de l’exercice. Bruit 76 dB, projecteur OFF."
+    },
+    "validation": {
+      "comparaison": [
+        {
+          "cours": "AI Agentic",
+          "tp8": "lundi 09:00–12:00",
+          "documents": [
+            {
+              "valeur": "lundi 09:00–12:00",
+              "source": "Énoncé TP8 · p. 1"
+            }
+          ],
+          "ocr": "lundi 09:00–12:00",
+          "statut": "À vérifier"
+        },
+        {
+          "cours": "Machine Learning",
+          "tp8": "lundi 10:00–12:00",
+          "documents": [
+            {
+              "valeur": "lundi 10:00–12:00",
+              "source": "Énoncé TP8 · p. 1"
+            }
+          ],
+          "ocr": "lundi 13:00–15:00",
+          "statut": "Divergence"
+        },
+        {
+          "cours": "Deep Learning",
+          "tp8": "mardi 14:00–17:00",
+          "documents": [
+            {
+              "valeur": "mardi 14:00–17:00",
+              "source": "Énoncé TP8 · p. 1"
+            }
+          ],
+          "ocr": "mardi 14:00–17:00",
+          "statut": "Concordance"
+        }
+      ],
+      "alertes": [
+        "AI Agentic · À vérifier : TP8 lundi 09:00–12:00, OCR lundi 09:00–12:00. Vérification humaine requise.",
+        "Machine Learning · Divergence : TP8 lundi 10:00–12:00, OCR lundi 13:00–15:00. Vérification humaine requise.",
+        "Occupation +4 personnes, CO₂ +250 ppm au-dessus du seuil de l’exercice. Bruit 76 dB, projecteur OFF. Créneaux provisoires à vérifier : lundi 09:00–12:00, lundi 13:00–15:00, mardi 14:00–17:00. Aucune salle reliée de façon certaine. Proposer un contrôle sur place."
+      ],
+      "erreurs": [],
+      "decision": "Validation humaine requise",
+      "modification": false
+    }
+  },
+  "rapport": "BILAN PÉDAGOGIQUE · MASTER IA\nPrépare un bilan pédagogique global des trois cours. Compare les documents, le planning TP8 et le scan, les conflits du lundi et du mardi et les mesures de salle.\nAgents : supervisor, document, planning, ocr, sensor, validation, reporter\n\nVolumes et conflits · TP8\nBilan du Master\nAI Agentic : 18 h\nMachine Learning : 16 h\nDeep Learning : 15 h\nVolume horaire total : 49 h.\n\nLundi : AI Agentic et Machine Learning se chevauchent de 10 h à 12 h.\nMardi : aucun conflit.\nRecommandation : faire valider un autre créneau par le responsable de formation.\n\nPièces documentaires\nÉnoncé TP8 · p. 1 (v1) — {\"course\": \"AI Agentic\", \"day\": \"Monday\", \"start\": 9, \"end\": 12}\nÉnoncé TP8 · p. 1 (v1) — {\"course\": \"Machine Learning\", \"day\": \"Monday\", \"start\": 10, \"end\": 12}\nÉnoncé TP8 · p. 1 (v1) — {\"course\": \"Deep Learning\", \"day\": \"Tuesday\", \"start\": 14, \"end\": 17}\n\nPlanning provisoire · simulation.png · EXEMPLE FICTIF, annexe A absente\nAI Agentic : lundi 09:00–12:00 · incertain\nMachine Learning : lundi 13:00–15:00\nDeep Learning : mardi 14:00–17:00\n\nComparaison des sources\nAI Agentic · À vérifier · TP8 lundi 09:00–12:00 · documents lundi 09:00–12:00 · OCR lundi 09:00–12:00\nMachine Learning · Divergence · TP8 lundi 10:00–12:00 · documents lundi 10:00–12:00 · OCR lundi 13:00–15:00\nDeep Learning · Concordance · TP8 mardi 14:00–17:00 · documents mardi 14:00–17:00 · OCR mardi 14:00–17:00\n\nContrôle et décisions\nAI Agentic · À vérifier : TP8 lundi 09:00–12:00, OCR lundi 09:00–12:00. Vérification humaine requise.\nMachine Learning · Divergence : TP8 lundi 10:00–12:00, OCR lundi 13:00–15:00. Vérification humaine requise.\nOccupation +4 personnes, CO₂ +250 ppm au-dessus du seuil de l’exercice. Bruit 76 dB, projecteur OFF. Créneaux provisoires à vérifier : lundi 09:00–12:00, lundi 13:00–15:00, mardi 14:00–17:00. Aucune salle reliée de façon certaine. Proposer un contrôle sur place.\nErreurs ou tâches incomplètes : aucune\nValidation humaine requise. Aucune écriture dans le planning.",
+  "memoire": {},
+  "duree_ms": 4190.7,
+  "version": 1
+}

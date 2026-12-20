@@ -1,0 +1,34 @@
+{
+  "id": "sensor",
+  "name": "Classroom Sensor Agent",
+  "description": "Évaluer la salle et transmettre les écarts observés.",
+  "version": "1.0.0",
+  "inputs": "Mesures simulées et seuils",
+  "outputs": "Constats datés pour la validation",
+  "tools": "Simulateur IoT",
+  "limits": "Aucune commande physique",
+  "done": "Mesures, provenance et écarts enregistrés.",
+  "skills": [
+    {
+      "id": "sensor",
+      "name": "Classroom Sensor Agent",
+      "description": "Évaluer la salle et transmettre les écarts observés.",
+      "tags": [
+        "sensor",
+        "master"
+      ]
+    }
+  ],
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "transport": "LangGraph interne"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "supervisor",
+  "name": "Supervisor Agent",
+  "description": "Décomposer la demande, attribuer les tâches et suivre leur état.",
+  "version": "1.0.0",
+  "inputs": "Question, session, pièces jointes",
+  "outputs": "Plan, contrats et bilan des tâches",
+  "tools": "LangGraph · Groq · Contract Net",
+  "limits": "Aucune écriture dans le planning",
+  "done": "Toutes les tâches ont un résultat ou une escalade.",
+  "skills": [
+    {
+      "id": "supervisor",
+      "name": "Supervisor Agent",
+      "description": "Décomposer la demande, attribuer les tâches et suivre leur état.",
+      "tags": [
+        "supervisor",
+        "master"
+      ]
+    }
+  ],
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "transport": "LangGraph interne"
+}

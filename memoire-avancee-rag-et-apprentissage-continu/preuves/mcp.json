@@ -1,0 +1,130 @@
+[
+  {
+    "jsonrpc": "2.0",
+    "method": "initialize",
+    "params": {
+      "protocolVersion": "2025-06-18",
+      "capabilities": {},
+      "clientInfo": {
+        "name": "evaluation",
+        "version": "1"
+      }
+    },
+    "id": 0
+  },
+  {
+    "jsonrpc": "2.0",
+    "id": 0,
+    "result": {
+      "protocolVersion": "2025-06-18",
+      "capabilities": {
+        "tools": {
+          "listChanged": false
+        }
+      },
+      "serverInfo": {
+        "name": "tp9-cours",
+        "version": "1.0"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "notifications/initialized",
+    "params": {}
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "tools/list",
+    "params": {},
+    "id": 2
+  },
+  {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+      "tools": [
+        {
+          "name": "Course_Search",
+          "description": "Rechercher un cours par son nom et retrouver son niveau et ses séances.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "Schedule_Checker",
+          "description": "Détecter les intersections strictes des créneaux d’une journée.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "day": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "day"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "Course_Search",
+      "arguments": {
+        "name": "AI Agentic"
+      }
+    },
+    "id": 3
+  },
+  {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"name\": \"AI Agentic\", \"sessions\": 6, \"hours_per_session\": 3, \"level\": \"Master\"}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "method": "tools/call",
+    "params": {
+      "name": "Schedule_Checker",
+      "arguments": {
+        "day": "Monday"
+      }
+    },
+    "id": 4
+  },
+  {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"day\": \"lundi\", \"count\": 2, \"conflicts\": [{\"courses\": [\"AI Agentic\", \"Machine Learning\"], \"start\": 10, \"end\": 12}]}"
+        }
+      ],
+      "isError": false
+    }
+  }
+]

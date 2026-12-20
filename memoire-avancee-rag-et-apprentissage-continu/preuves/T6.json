@@ -1,0 +1,215 @@
+{
+  "contexte": "bf19db09-d707-49fa-99dc-248c53b175e8",
+  "question": "Quel est le tarif de l'inscription au Master ?",
+  "plan": {
+    "agents": [
+      "document"
+    ],
+    "routes": {
+      "document": "59f38e7b-4179-4d9d-bcca-3f150c200efc"
+    },
+    "modele": "Règles locales",
+    "erreur": null,
+    "categorie": "scolarité",
+    "sensible": false,
+    "cours": [
+      "AI Agentic",
+      "Machine Learning",
+      "Deep Learning"
+    ],
+    "jours": [],
+    "volume": false,
+    "global_": false
+  },
+  "contrat": {},
+  "messages": [
+    {
+      "messageId": "59f38e7b-4179-4d9d-bcca-3f150c200efc",
+      "sender": "supervisor",
+      "receiver": "document",
+      "performative": "REQUEST",
+      "contextId": "bf19db09-d707-49fa-99dc-248c53b175e8",
+      "correlationId": "59f38e7b-4179-4d9d-bcca-3f150c200efc",
+      "content": {
+        "taskId": "fc2e550d-143b-4fb0-a3d1-7b7c709094c1",
+        "mode": "handoff",
+        "question": "Quel est le tarif de l'inscription au Master ?",
+        "format": "Passages cités et horaires documentaires"
+      },
+      "timestamp": "2026-12-20T19:22:26.775+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "3b909152-6075-4100-ab8e-12a06b5acdf7",
+      "sender": "document",
+      "receiver": "supervisor",
+      "performative": "INFORM",
+      "contextId": "bf19db09-d707-49fa-99dc-248c53b175e8",
+      "correlationId": "59f38e7b-4179-4d9d-bcca-3f150c200efc",
+      "content": {
+        "taskId": "fc2e550d-143b-4fb0-a3d1-7b7c709094c1",
+        "preuve": [],
+        "resultat": "donnees.document"
+      },
+      "timestamp": "2026-12-20T19:22:26.781+00:00",
+      "status": "terminé"
+    },
+    {
+      "messageId": "1ca24477-de9a-432c-b27b-9dbb5442cfca",
+      "sender": "supervisor",
+      "receiver": "validation",
+      "performative": "REQUEST",
+      "contextId": "bf19db09-d707-49fa-99dc-248c53b175e8",
+      "correlationId": "1ca24477-de9a-432c-b27b-9dbb5442cfca",
+      "content": {
+        "taskId": "412cf124-c212-43ed-9600-b15f56353a81",
+        "dependances": [
+          "document"
+        ],
+        "format": "écarts et escalades"
+      },
+      "timestamp": "2026-12-20T19:22:26.782+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "19306056-cc00-40f1-be27-f53da05344ce",
+      "sender": "validation",
+      "receiver": "supervisor",
+      "performative": "INFORM",
+      "contextId": "bf19db09-d707-49fa-99dc-248c53b175e8",
+      "correlationId": "1ca24477-de9a-432c-b27b-9dbb5442cfca",
+      "content": {
+        "comparaison": [],
+        "alertes": [],
+        "erreurs": [],
+        "decision": "Lecture seule",
+        "modification": false
+      },
+      "timestamp": "2026-12-20T19:22:26.782+00:00",
+      "status": "terminé"
+    },
+    {
+      "messageId": "fae7d3b4-a3de-4695-915f-7e93696fb07d",
+      "sender": "supervisor",
+      "receiver": "reporter",
+      "performative": "REQUEST",
+      "contextId": "bf19db09-d707-49fa-99dc-248c53b175e8",
+      "correlationId": "fae7d3b4-a3de-4695-915f-7e93696fb07d",
+      "content": {
+        "taskId": "a36a1e13-3308-43a5-b9b7-b9727874d137",
+        "format": "rapport sourcé",
+        "preuve": "donnees.validation"
+      },
+      "timestamp": "2026-12-20T19:22:26.782+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "fb1874be-e875-4ec1-bc6f-6c6bee7da909",
+      "sender": "reporter",
+      "receiver": "supervisor",
+      "performative": "INFORM",
+      "contextId": "bf19db09-d707-49fa-99dc-248c53b175e8",
+      "correlationId": "fae7d3b4-a3de-4695-915f-7e93696fb07d",
+      "content": {
+        "preuve": "rapport",
+        "format": "texte"
+      },
+      "timestamp": "2026-12-20T19:22:26.783+00:00",
+      "status": "terminé"
+    }
+  ],
+  "taches": {
+    "supervisor": {
+      "status": "collecté",
+      "source": "Règles locales"
+    },
+    "document": {
+      "status": "terminé",
+      "debut": "2026-12-20T19:22:26.776+00:00",
+      "fin": "2026-12-20T19:22:26.781+00:00",
+      "id": "fc2e550d-143b-4fb0-a3d1-7b7c709094c1"
+    },
+    "validation": {
+      "status": "terminé",
+      "fin": "2026-12-20T19:22:26.782+00:00"
+    },
+    "reporter": {
+      "status": "terminé",
+      "outils": [],
+      "fin": "2026-12-20T19:22:26.783+00:00"
+    }
+  },
+  "donnees": {
+    "document": {
+      "passages": [],
+      "rows": [],
+      "etat": "absent",
+      "a2a": {
+        "requete": {
+          "jsonrpc": "2.0",
+          "id": "ec11e741-5b07-4dad-b1d2-f96fb6ca572d",
+          "method": "message/send",
+          "params": {
+            "message": {
+              "kind": "message",
+              "messageId": "2b846dd7-1551-416c-af80-eab96d220016",
+              "contextId": "bf19db09-d707-49fa-99dc-248c53b175e8",
+              "role": "user",
+              "parts": [
+                {
+                  "kind": "data",
+                  "data": {
+                    "question": "Quel est le tarif de l'inscription au Master ?",
+                    "planning": false,
+                    "extraits": []
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "retour": {
+          "jsonrpc": "2.0",
+          "id": "ec11e741-5b07-4dad-b1d2-f96fb6ca572d",
+          "result": {
+            "id": "dc0a778c-5274-4fa1-b280-e3cee4cc9a65",
+            "contextId": "bf19db09-d707-49fa-99dc-248c53b175e8",
+            "kind": "task",
+            "status": {
+              "state": "completed",
+              "timestamp": "2026-12-20T19:22:26.781+00:00"
+            },
+            "artifacts": [
+              {
+                "artifactId": "2db0c4ab-36e7-4a39-b308-a839d58f6b22",
+                "name": "preuves_documentaires",
+                "parts": [
+                  {
+                    "kind": "data",
+                    "data": {
+                      "passages": [],
+                      "rows": [],
+                      "etat": "absent"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "url": "http://127.0.0.1:58036/a2a"
+      }
+    },
+    "validation": {
+      "comparaison": [],
+      "alertes": [],
+      "erreurs": [],
+      "decision": "Lecture seule",
+      "modification": false
+    }
+  },
+  "rapport": "BILAN PÉDAGOGIQUE · MASTER IA\nQuel est le tarif de l'inscription au Master ?\nAgents : supervisor, document, validation, reporter\nInformation absente des documents disponibles. Contacter le responsable.\n\nContrôle et décisions\nErreurs ou tâches incomplètes : aucune\nLecture seule. Aucune écriture dans le planning.",
+  "memoire": {},
+  "duree_ms": 9.8,
+  "version": 1
+}

@@ -1,0 +1,5 @@
+streamlit==1.68.0
+python-dotenv>=1,<2
+groq>=0.30,<2
+ipykernel>=6
+pypdf>=6.21.4,<7

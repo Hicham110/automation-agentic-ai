@@ -1,0 +1,469 @@
+{
+  "contexte": "85ab5343-6626-4913-a36c-df0a3793dd34",
+  "question": "Analyse le scan et le planning en cas d’indisponibilité de l’agent OCR.",
+  "plan": {
+    "agents": [
+      "planning",
+      "ocr"
+    ],
+    "routes": {
+      "planning": "ee5414c5-7768-4162-9e98-68051b9864e8",
+      "ocr": "ebcfa0e8-f4df-44a1-ad91-5904719ef31b"
+    },
+    "modele": "Règles locales",
+    "erreur": null,
+    "categorie": "pédagogique",
+    "sensible": false,
+    "cours": [
+      "AI Agentic",
+      "Machine Learning",
+      "Deep Learning"
+    ],
+    "jours": [
+      "lundi",
+      "mardi"
+    ],
+    "volume": false,
+    "global_": false
+  },
+  "contrat": {
+    "id": "8d18077e-27a5-45d4-a011-58d67539cd36",
+    "offres": [
+      {
+        "agent": "document",
+        "cout": 3,
+        "minutes": 2,
+        "vision": true,
+        "structure": false,
+        "disponible": true,
+        "motif": "Horaires structurés non garantis"
+      },
+      {
+        "agent": "ocr",
+        "cout": 5,
+        "minutes": 2,
+        "vision": true,
+        "structure": true,
+        "disponible": true,
+        "motif": "OCR et structuration garantis"
+      },
+      {
+        "agent": "planning",
+        "cout": 2,
+        "minutes": 1,
+        "vision": false,
+        "structure": false,
+        "disponible": true,
+        "motif": "Aucune compétence OCR"
+      }
+    ],
+    "attribution": "ocr",
+    "livraison": "donnees.ocr",
+    "statut": "escalade"
+  },
+  "messages": [
+    {
+      "messageId": "8d18077e-27a5-45d4-a011-58d67539cd36",
+      "sender": "supervisor",
+      "receiver": "document,ocr,planning",
+      "performative": "CFP",
+      "contextId": "85ab5343-6626-4913-a36c-df0a3793dd34",
+      "correlationId": "8d18077e-27a5-45d4-a011-58d67539cd36",
+      "content": "Extraire et structurer les horaires du scan",
+      "timestamp": "2026-12-20T19:22:26.791+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "e742e35c-ad36-4cbc-93d9-b9e9a5d19a0e",
+      "sender": "document",
+      "receiver": "supervisor",
+      "performative": "PROPOSE",
+      "contextId": "85ab5343-6626-4913-a36c-df0a3793dd34",
+      "correlationId": "8d18077e-27a5-45d4-a011-58d67539cd36",
+      "content": {
+        "agent": "document",
+        "cout": 3,
+        "minutes": 2,
+        "vision": true,
+        "structure": false,
+        "disponible": true
+      },
+      "timestamp": "2026-12-20T19:22:26.791+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "46e7de83-e85e-4976-9969-2fba201ca600",
+      "sender": "ocr",
+      "receiver": "supervisor",
+      "performative": "PROPOSE",
+      "contextId": "85ab5343-6626-4913-a36c-df0a3793dd34",
+      "correlationId": "8d18077e-27a5-45d4-a011-58d67539cd36",
+      "content": {
+        "agent": "ocr",
+        "cout": 5,
+        "minutes": 2,
+        "vision": true,
+        "structure": true,
+        "disponible": true
+      },
+      "timestamp": "2026-12-20T19:22:26.791+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "f38f07c4-3efe-4202-9330-1b11231b02be",
+      "sender": "planning",
+      "receiver": "supervisor",
+      "performative": "PROPOSE",
+      "contextId": "85ab5343-6626-4913-a36c-df0a3793dd34",
+      "correlationId": "8d18077e-27a5-45d4-a011-58d67539cd36",
+      "content": {
+        "agent": "planning",
+        "cout": 2,
+        "minutes": 1,
+        "vision": false,
+        "structure": false,
+        "disponible": true
+      },
+      "timestamp": "2026-12-20T19:22:26.791+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "0fee242d-8341-4ade-a96e-9b0c584d7152",
+      "sender": "supervisor",
+      "receiver": "document",
+      "performative": "REFUSE",
+      "contextId": "85ab5343-6626-4913-a36c-df0a3793dd34",
+      "correlationId": "8d18077e-27a5-45d4-a011-58d67539cd36",
+      "content": "Horaires structurés non garantis",
+      "timestamp": "2026-12-20T19:22:26.791+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "b4a370b7-722c-4a8f-b558-563751ad65e1",
+      "sender": "supervisor",
+      "receiver": "ocr",
+      "performative": "ACCEPT-PROPOSAL",
+      "contextId": "85ab5343-6626-4913-a36c-df0a3793dd34",
+      "correlationId": "8d18077e-27a5-45d4-a011-58d67539cd36",
+      "content": "OCR et structuration garantis",
+      "timestamp": "2026-12-20T19:22:26.791+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "51ae5b26-31e4-4763-8134-0ebf1f6e889c",
+      "sender": "supervisor",
+      "receiver": "planning",
+      "performative": "REFUSE",
+      "contextId": "85ab5343-6626-4913-a36c-df0a3793dd34",
+      "correlationId": "8d18077e-27a5-45d4-a011-58d67539cd36",
+      "content": "Aucune compétence OCR",
+      "timestamp": "2026-12-20T19:22:26.791+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "ee5414c5-7768-4162-9e98-68051b9864e8",
+      "sender": "supervisor",
+      "receiver": "planning",
+      "performative": "REQUEST",
+      "contextId": "85ab5343-6626-4913-a36c-df0a3793dd34",
+      "correlationId": "ee5414c5-7768-4162-9e98-68051b9864e8",
+      "content": {
+        "taskId": "f2ef43c6-7424-4bf4-a654-83c7ada09fff",
+        "mode": "agent-as-a-tool",
+        "question": "Analyse le scan et le planning en cas d’indisponibilité de l’agent OCR.",
+        "format": "Volumes, total et conflits calculés"
+      },
+      "timestamp": "2026-12-20T19:22:26.791+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "ebcfa0e8-f4df-44a1-ad91-5904719ef31b",
+      "sender": "supervisor",
+      "receiver": "ocr",
+      "performative": "REQUEST",
+      "contextId": "85ab5343-6626-4913-a36c-df0a3793dd34",
+      "correlationId": "ebcfa0e8-f4df-44a1-ad91-5904719ef31b",
+      "content": {
+        "taskId": "6c450327-ddeb-4092-ba53-266929a1ed85",
+        "mode": "handoff",
+        "question": "Analyse le scan et le planning en cas d’indisponibilité de l’agent OCR.",
+        "format": "Texte brut, confiance et créneaux provisoires"
+      },
+      "timestamp": "2026-12-20T19:22:26.791+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "225213ce-eb5c-4471-8e33-4bf4aaf00822",
+      "sender": "ocr",
+      "receiver": "supervisor",
+      "performative": "REFUSE",
+      "contextId": "85ab5343-6626-4913-a36c-df0a3793dd34",
+      "correlationId": "ebcfa0e8-f4df-44a1-ad91-5904719ef31b",
+      "content": {
+        "taskId": "6c450327-ddeb-4092-ba53-266929a1ed85",
+        "preuve": "Indisponibilité simulée",
+        "resultat": "donnees.ocr"
+      },
+      "timestamp": "2026-12-20T19:22:26.794+00:00",
+      "status": "escalade"
+    },
+    {
+      "messageId": "e0784743-a975-457b-ad0f-c11424be70da",
+      "sender": "planning",
+      "receiver": "supervisor",
+      "performative": "INFORM",
+      "contextId": "85ab5343-6626-4913-a36c-df0a3793dd34",
+      "correlationId": "ee5414c5-7768-4162-9e98-68051b9864e8",
+      "content": {
+        "taskId": "f2ef43c6-7424-4bf4-a654-83c7ada09fff",
+        "preuve": "TP8 · courses et schedule",
+        "resultat": "donnees.planning"
+      },
+      "timestamp": "2026-12-20T19:22:26.795+00:00",
+      "status": "terminé"
+    },
+    {
+      "messageId": "0b12fe0f-f1b0-4fad-9397-d3bd240ba727",
+      "sender": "supervisor",
+      "receiver": "validation",
+      "performative": "REQUEST",
+      "contextId": "85ab5343-6626-4913-a36c-df0a3793dd34",
+      "correlationId": "0b12fe0f-f1b0-4fad-9397-d3bd240ba727",
+      "content": {
+        "taskId": "df20bbd8-90eb-4cb6-844c-d62c2ffa9aa8",
+        "dependances": [
+          "planning",
+          "ocr"
+        ],
+        "format": "écarts et escalades"
+      },
+      "timestamp": "2026-12-20T19:22:26.795+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "24d0a211-7f4a-4077-982b-453603493870",
+      "sender": "validation",
+      "receiver": "supervisor",
+      "performative": "INFORM",
+      "contextId": "85ab5343-6626-4913-a36c-df0a3793dd34",
+      "correlationId": "0b12fe0f-f1b0-4fad-9397-d3bd240ba727",
+      "content": {
+        "comparaison": [
+          {
+            "cours": "AI Agentic",
+            "tp8": "lundi 09:00–12:00",
+            "documents": [],
+            "ocr": "inconnu",
+            "statut": "À vérifier"
+          },
+          {
+            "cours": "Machine Learning",
+            "tp8": "lundi 10:00–12:00",
+            "documents": [],
+            "ocr": "inconnu",
+            "statut": "À vérifier"
+          },
+          {
+            "cours": "Deep Learning",
+            "tp8": "mardi 14:00–17:00",
+            "documents": [],
+            "ocr": "inconnu",
+            "statut": "À vérifier"
+          }
+        ],
+        "alertes": [
+          "AI Agentic · À vérifier : TP8 lundi 09:00–12:00, OCR inconnu. Vérification humaine requise.",
+          "Machine Learning · À vérifier : TP8 lundi 10:00–12:00, OCR inconnu. Vérification humaine requise.",
+          "Deep Learning · À vérifier : TP8 mardi 14:00–17:00, OCR inconnu. Vérification humaine requise."
+        ],
+        "erreurs": [
+          "ocr : Indisponibilité simulée"
+        ],
+        "decision": "Validation humaine requise",
+        "modification": false
+      },
+      "timestamp": "2026-12-20T19:22:26.796+00:00",
+      "status": "terminé"
+    },
+    {
+      "messageId": "95822220-ef69-4547-add5-9150eb00a9ce",
+      "sender": "supervisor",
+      "receiver": "reporter",
+      "performative": "REQUEST",
+      "contextId": "85ab5343-6626-4913-a36c-df0a3793dd34",
+      "correlationId": "95822220-ef69-4547-add5-9150eb00a9ce",
+      "content": {
+        "taskId": "6bd2f080-63b4-4990-aa19-d1dce9baf9c7",
+        "format": "rapport sourcé",
+        "preuve": "donnees.validation"
+      },
+      "timestamp": "2026-12-20T19:22:26.796+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "222ad3fa-088f-4945-8756-36b658844c07",
+      "sender": "reporter",
+      "receiver": "supervisor",
+      "performative": "INFORM",
+      "contextId": "85ab5343-6626-4913-a36c-df0a3793dd34",
+      "correlationId": "95822220-ef69-4547-add5-9150eb00a9ce",
+      "content": {
+        "preuve": "rapport",
+        "format": "texte"
+      },
+      "timestamp": "2026-12-20T19:22:26.796+00:00",
+      "status": "terminé"
+    }
+  ],
+  "taches": {
+    "supervisor": {
+      "status": "collecté",
+      "source": "Règles locales"
+    },
+    "ocr": {
+      "status": "escalade",
+      "debut": "2026-12-20T19:22:26.794+00:00",
+      "fin": "2026-12-20T19:22:26.794+00:00",
+      "id": "6c450327-ddeb-4092-ba53-266929a1ed85"
+    },
+    "planning": {
+      "status": "terminé",
+      "debut": "2026-12-20T19:22:26.794+00:00",
+      "fin": "2026-12-20T19:22:26.795+00:00",
+      "id": "f2ef43c6-7424-4bf4-a654-83c7ada09fff"
+    },
+    "validation": {
+      "status": "terminé",
+      "fin": "2026-12-20T19:22:26.796+00:00"
+    },
+    "reporter": {
+      "status": "terminé",
+      "outils": [],
+      "fin": "2026-12-20T19:22:26.796+00:00"
+    }
+  },
+  "donnees": {
+    "ocr": {
+      "erreur": "Indisponibilité simulée"
+    },
+    "planning": {
+      "volumes": {},
+      "total": null,
+      "checks": [
+        {
+          "day": "lundi",
+          "count": 2,
+          "conflicts": [
+            {
+              "courses": [
+                "AI Agentic",
+                "Machine Learning"
+              ],
+              "start": 10,
+              "end": 12
+            }
+          ]
+        },
+        {
+          "day": "mardi",
+          "count": 1,
+          "conflicts": []
+        }
+      ],
+      "extrait": "Lundi : AI Agentic et Machine Learning se chevauchent de 10 h à 12 h.\nMardi : aucun conflit.",
+      "trace": [
+        {
+          "outil": "Schedule_Checker",
+          "entrees": {
+            "day": "lundi"
+          },
+          "resultat": {
+            "day": "lundi",
+            "count": 2,
+            "conflicts": [
+              {
+                "courses": [
+                  "AI Agentic",
+                  "Machine Learning"
+                ],
+                "start": 10,
+                "end": 12
+              }
+            ]
+          }
+        },
+        {
+          "outil": "Schedule_Checker",
+          "entrees": {
+            "day": "mardi"
+          },
+          "resultat": {
+            "day": "mardi",
+            "count": 1,
+            "conflicts": []
+          }
+        }
+      ],
+      "rows": [
+        {
+          "course": "AI Agentic",
+          "day": "lundi",
+          "start": "09:00",
+          "end": "12:00"
+        },
+        {
+          "course": "Machine Learning",
+          "day": "lundi",
+          "start": "10:00",
+          "end": "12:00"
+        },
+        {
+          "course": "Deep Learning",
+          "day": "mardi",
+          "start": "14:00",
+          "end": "17:00"
+        }
+      ],
+      "source": "TP8 · courses et schedule"
+    },
+    "validation": {
+      "comparaison": [
+        {
+          "cours": "AI Agentic",
+          "tp8": "lundi 09:00–12:00",
+          "documents": [],
+          "ocr": "inconnu",
+          "statut": "À vérifier"
+        },
+        {
+          "cours": "Machine Learning",
+          "tp8": "lundi 10:00–12:00",
+          "documents": [],
+          "ocr": "inconnu",
+          "statut": "À vérifier"
+        },
+        {
+          "cours": "Deep Learning",
+          "tp8": "mardi 14:00–17:00",
+          "documents": [],
+          "ocr": "inconnu",
+          "statut": "À vérifier"
+        }
+      ],
+      "alertes": [
+        "AI Agentic · À vérifier : TP8 lundi 09:00–12:00, OCR inconnu. Vérification humaine requise.",
+        "Machine Learning · À vérifier : TP8 lundi 10:00–12:00, OCR inconnu. Vérification humaine requise.",
+        "Deep Learning · À vérifier : TP8 mardi 14:00–17:00, OCR inconnu. Vérification humaine requise."
+      ],
+      "erreurs": [
+        "ocr : Indisponibilité simulée"
+      ],
+      "decision": "Validation humaine requise",
+      "modification": false
+    }
+  },
+  "rapport": "BILAN PÉDAGOGIQUE · MASTER IA\nAnalyse le scan et le planning en cas d’indisponibilité de l’agent OCR.\nAgents : supervisor, planning, ocr, validation, reporter\n\nSource structurée · TP8\nLundi : AI Agentic et Machine Learning se chevauchent de 10 h à 12 h.\nMardi : aucun conflit.\n\nComparaison des sources\nAI Agentic · À vérifier · TP8 lundi 09:00–12:00 · documents inconnus · OCR inconnu\nMachine Learning · À vérifier · TP8 lundi 10:00–12:00 · documents inconnus · OCR inconnu\nDeep Learning · À vérifier · TP8 mardi 14:00–17:00 · documents inconnus · OCR inconnu\n\nContrôle et décisions\nAI Agentic · À vérifier : TP8 lundi 09:00–12:00, OCR inconnu. Vérification humaine requise.\nMachine Learning · À vérifier : TP8 lundi 10:00–12:00, OCR inconnu. Vérification humaine requise.\nDeep Learning · À vérifier : TP8 mardi 14:00–17:00, OCR inconnu. Vérification humaine requise.\nErreurs ou tâches incomplètes : ocr : Indisponibilité simulée\nValidation humaine requise. Aucune écriture dans le planning.",
+  "memoire": {},
+  "duree_ms": 12.1,
+  "version": 1
+}

@@ -1,0 +1,36 @@
+BILAN PÉDAGOGIQUE · MASTER IA
+Prépare un bilan pédagogique global des trois cours. Compare les documents, le planning TP8 et le scan, les conflits du lundi et du mardi et les mesures de salle.
+Agents : supervisor, document, planning, ocr, sensor, validation, reporter
+
+Volumes et conflits · TP8
+Bilan du Master
+AI Agentic : 18 h
+Machine Learning : 16 h
+Deep Learning : 15 h
+Volume horaire total : 49 h.
+
+Lundi : AI Agentic et Machine Learning se chevauchent de 10 h à 12 h.
+Mardi : aucun conflit.
+Recommandation : faire valider un autre créneau par le responsable de formation.
+
+Pièces documentaires
+Énoncé TP8 · p. 1 (v1) — {"course": "AI Agentic", "day": "Monday", "start": 9, "end": 12}
+Énoncé TP8 · p. 1 (v1) — {"course": "Machine Learning", "day": "Monday", "start": 10, "end": 12}
+Énoncé TP8 · p. 1 (v1) — {"course": "Deep Learning", "day": "Tuesday", "start": 14, "end": 17}
+
+Planning provisoire · simulation.png · EXEMPLE FICTIF, annexe A absente
+AI Agentic : lundi 09:00–12:00 · incertain
+Machine Learning : lundi 13:00–15:00
+Deep Learning : mardi 14:00–17:00
+
+Comparaison des sources
+AI Agentic · À vérifier · TP8 lundi 09:00–12:00 · documents lundi 09:00–12:00 · OCR lundi 09:00–12:00
+Machine Learning · Divergence · TP8 lundi 10:00–12:00 · documents lundi 10:00–12:00 · OCR lundi 13:00–15:00
+Deep Learning · Concordance · TP8 mardi 14:00–17:00 · documents mardi 14:00–17:00 · OCR mardi 14:00–17:00
+
+Contrôle et décisions
+AI Agentic · À vérifier : TP8 lundi 09:00–12:00, OCR lundi 09:00–12:00. Vérification humaine requise.
+Machine Learning · Divergence : TP8 lundi 10:00–12:00, OCR lundi 13:00–15:00. Vérification humaine requise.
+Occupation +4 personnes, CO₂ +250 ppm au-dessus du seuil de l’exercice. Bruit 76 dB, projecteur OFF. Créneaux provisoires à vérifier : lundi 09:00–12:00, lundi 13:00–15:00, mardi 14:00–17:00. Aucune salle reliée de façon certaine. Proposer un contrôle sur place.
+Erreurs ou tâches incomplètes : aucune
+Validation humaine requise. Aucune écriture dans le planning.

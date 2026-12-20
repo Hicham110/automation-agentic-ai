@@ -1,0 +1,34 @@
+{
+  "id": "reporter",
+  "name": "Reporter Agent",
+  "description": "Consolider le bilan et les sources vérifiées.",
+  "version": "1.0.0",
+  "inputs": "État validé et traces",
+  "outputs": "Rapport téléchargeable",
+  "tools": "Report_Generator · TP8",
+  "limits": "Aucun envoi externe",
+  "done": "Rapport produit avec limites et décisions en attente.",
+  "skills": [
+    {
+      "id": "reporter",
+      "name": "Reporter Agent",
+      "description": "Consolider le bilan et les sources vérifiées.",
+      "tags": [
+        "reporter",
+        "master"
+      ]
+    }
+  ],
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "transport": "LangGraph interne"
+}

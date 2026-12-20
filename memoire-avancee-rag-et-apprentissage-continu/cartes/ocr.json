@@ -1,0 +1,35 @@
+{
+  "id": "ocr",
+  "name": "Multimodal / OCR Agent",
+  "description": "Lire les horaires d’un scan et isoler les champs incertains.",
+  "version": "1.0.0",
+  "inputs": "Image PNG, JPEG ou page PDF",
+  "outputs": "Texte brut, confiance et créneaux provisoires",
+  "tools": "RapidOCR · ONNX Runtime",
+  "limits": "Ne jamais inventer une heure manquante",
+  "done": "Chaque valeur a une source ou le statut inconnu.",
+  "skills": [
+    {
+      "id": "ocr",
+      "name": "Multimodal / OCR Agent",
+      "description": "Lire les horaires d’un scan et isoler les champs incertains.",
+      "tags": [
+        "ocr",
+        "master"
+      ]
+    }
+  ],
+  "defaultInputModes": [
+    "image/png",
+    "image/jpeg",
+    "application/pdf"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "transport": "LangGraph interne"
+}

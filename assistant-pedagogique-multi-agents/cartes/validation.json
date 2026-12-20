@@ -1,0 +1,34 @@
+{
+  "id": "validation",
+  "name": "Validation Agent",
+  "description": "Comparer les sources et bloquer toute modification.",
+  "version": "1.0.0",
+  "inputs": "Documents, planning, mesures et OCR",
+  "outputs": "Divergences, inconnues et demande de validation",
+  "tools": "Fusion tardive · règles de contrôle",
+  "limits": "Aucune approbation automatique",
+  "done": "Chaque divergence ou échec est signalé.",
+  "skills": [
+    {
+      "id": "validation",
+      "name": "Validation Agent",
+      "description": "Comparer les sources et bloquer toute modification.",
+      "tags": [
+        "validation",
+        "master"
+      ]
+    }
+  ],
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "transport": "LangGraph interne"
+}

@@ -1,0 +1,9 @@
+Bilan du Master
+AI Agentic : 18 h
+Machine Learning : 16 h
+Deep Learning : 15 h
+Volume horaire total : 49 h.
+
+Lundi : AI Agentic et Machine Learning se chevauchent de 10 h à 12 h.
+Mardi : aucun conflit.
+Recommandation : faire valider un autre créneau par le responsable de formation.

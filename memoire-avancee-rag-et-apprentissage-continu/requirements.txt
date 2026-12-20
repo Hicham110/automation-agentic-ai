@@ -1,0 +1,11 @@
+langgraph==0.6.11
+langchain==0.3.27
+groq>=0.30,<2
+python-dotenv>=1,<2
+rapidocr-onnxruntime==1.4.4
+numpy>=1.26,<2.3
+opencv-python<4.13
+pypdf>=6.21.4,<7
+pillow>=10
+pypdfium2>=4
+ipykernel>=6

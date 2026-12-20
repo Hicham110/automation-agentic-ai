@@ -1,0 +1,340 @@
+[
+  {
+    "question": "Combien d’heures comporte le cours AI Agentic ?",
+    "attendu": "18 h",
+    "ok": true,
+    "reponse": "AI Agentic · Master · 6 séances de 3 h = 18 h",
+    "plan": {
+      "cours": [
+        "AI Agentic"
+      ],
+      "jours": [],
+      "volumes": true,
+      "rapport": false
+    },
+    "trace": [
+      {
+        "outil": "Course_Search",
+        "entrees": {
+          "name": "AI Agentic"
+        },
+        "resultat": {
+          "name": "AI Agentic",
+          "sessions": 6,
+          "hours_per_session": 3,
+          "level": "Master"
+        }
+      },
+      {
+        "outil": "Calculator",
+        "entrees": {
+          "operation": "multiplication",
+          "a": 6,
+          "b": 3
+        },
+        "resultat": 18.0
+      }
+    ]
+  },
+  {
+    "question": "Quel est le volume horaire total des trois cours ?",
+    "attendu": "49 h",
+    "ok": true,
+    "reponse": "AI Agentic · Master · 6 séances de 3 h = 18 h\nMachine Learning · Master · 8 séances de 2 h = 16 h\nDeep Learning · Master · 5 séances de 3 h = 15 h\nVolume horaire total : 49 h.",
+    "plan": {
+      "cours": [
+        "AI Agentic",
+        "Machine Learning",
+        "Deep Learning"
+      ],
+      "jours": [],
+      "volumes": true,
+      "rapport": false
+    },
+    "trace": [
+      {
+        "outil": "Course_Search",
+        "entrees": {
+          "name": "AI Agentic"
+        },
+        "resultat": {
+          "name": "AI Agentic",
+          "sessions": 6,
+          "hours_per_session": 3,
+          "level": "Master"
+        }
+      },
+      {
+        "outil": "Calculator",
+        "entrees": {
+          "operation": "multiplication",
+          "a": 6,
+          "b": 3
+        },
+        "resultat": 18.0
+      },
+      {
+        "outil": "Course_Search",
+        "entrees": {
+          "name": "Machine Learning"
+        },
+        "resultat": {
+          "name": "Machine Learning",
+          "sessions": 8,
+          "hours_per_session": 2,
+          "level": "Master"
+        }
+      },
+      {
+        "outil": "Calculator",
+        "entrees": {
+          "operation": "multiplication",
+          "a": 8,
+          "b": 2
+        },
+        "resultat": 16.0
+      },
+      {
+        "outil": "Calculator",
+        "entrees": {
+          "operation": "addition",
+          "a": 18.0,
+          "b": 16.0
+        },
+        "resultat": 34.0
+      },
+      {
+        "outil": "Course_Search",
+        "entrees": {
+          "name": "Deep Learning"
+        },
+        "resultat": {
+          "name": "Deep Learning",
+          "sessions": 5,
+          "hours_per_session": 3,
+          "level": "Master"
+        }
+      },
+      {
+        "outil": "Calculator",
+        "entrees": {
+          "operation": "multiplication",
+          "a": 5,
+          "b": 3
+        },
+        "resultat": 15.0
+      },
+      {
+        "outil": "Calculator",
+        "entrees": {
+          "operation": "addition",
+          "a": 34.0,
+          "b": 15.0
+        },
+        "resultat": 49.0
+      }
+    ]
+  },
+  {
+    "question": "Existe-t-il des conflits dans l’emploi du temps du lundi ?",
+    "attendu": "10 h à 12 h",
+    "ok": true,
+    "reponse": "Lundi : AI Agentic et Machine Learning se chevauchent de 10 h à 12 h.",
+    "plan": {
+      "cours": [],
+      "jours": [
+        "lundi"
+      ],
+      "volumes": false,
+      "rapport": false
+    },
+    "trace": [
+      {
+        "outil": "Schedule_Checker",
+        "entrees": {
+          "day": "lundi"
+        },
+        "resultat": {
+          "day": "lundi",
+          "count": 2,
+          "conflicts": [
+            {
+              "courses": [
+                "AI Agentic",
+                "Machine Learning"
+              ],
+              "start": 10,
+              "end": 12
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "question": "Génère un rapport global présentant le volume horaire des cours et les éventuels conflits.",
+    "attendu": "49 h",
+    "ok": true,
+    "reponse": "Bilan du Master\nAI Agentic : 18 h\nMachine Learning : 16 h\nDeep Learning : 15 h\nVolume horaire total : 49 h.\n\nLundi : AI Agentic et Machine Learning se chevauchent de 10 h à 12 h.\nMardi : aucun conflit.\nRecommandation : faire valider un autre créneau par le responsable de formation.",
+    "plan": {
+      "cours": [
+        "AI Agentic",
+        "Machine Learning",
+        "Deep Learning"
+      ],
+      "jours": [
+        "lundi",
+        "mardi"
+      ],
+      "volumes": true,
+      "rapport": true
+    },
+    "trace": [
+      {
+        "outil": "Course_Search",
+        "entrees": {
+          "name": "AI Agentic"
+        },
+        "resultat": {
+          "name": "AI Agentic",
+          "sessions": 6,
+          "hours_per_session": 3,
+          "level": "Master"
+        }
+      },
+      {
+        "outil": "Calculator",
+        "entrees": {
+          "operation": "multiplication",
+          "a": 6,
+          "b": 3
+        },
+        "resultat": 18.0
+      },
+      {
+        "outil": "Course_Search",
+        "entrees": {
+          "name": "Machine Learning"
+        },
+        "resultat": {
+          "name": "Machine Learning",
+          "sessions": 8,
+          "hours_per_session": 2,
+          "level": "Master"
+        }
+      },
+      {
+        "outil": "Calculator",
+        "entrees": {
+          "operation": "multiplication",
+          "a": 8,
+          "b": 2
+        },
+        "resultat": 16.0
+      },
+      {
+        "outil": "Calculator",
+        "entrees": {
+          "operation": "addition",
+          "a": 18.0,
+          "b": 16.0
+        },
+        "resultat": 34.0
+      },
+      {
+        "outil": "Course_Search",
+        "entrees": {
+          "name": "Deep Learning"
+        },
+        "resultat": {
+          "name": "Deep Learning",
+          "sessions": 5,
+          "hours_per_session": 3,
+          "level": "Master"
+        }
+      },
+      {
+        "outil": "Calculator",
+        "entrees": {
+          "operation": "multiplication",
+          "a": 5,
+          "b": 3
+        },
+        "resultat": 15.0
+      },
+      {
+        "outil": "Calculator",
+        "entrees": {
+          "operation": "addition",
+          "a": 34.0,
+          "b": 15.0
+        },
+        "resultat": 49.0
+      },
+      {
+        "outil": "Schedule_Checker",
+        "entrees": {
+          "day": "lundi"
+        },
+        "resultat": {
+          "day": "lundi",
+          "count": 2,
+          "conflicts": [
+            {
+              "courses": [
+                "AI Agentic",
+                "Machine Learning"
+              ],
+              "start": 10,
+              "end": 12
+            }
+          ]
+        }
+      },
+      {
+        "outil": "Schedule_Checker",
+        "entrees": {
+          "day": "mardi"
+        },
+        "resultat": {
+          "day": "mardi",
+          "count": 1,
+          "conflicts": []
+        }
+      },
+      {
+        "outil": "Report_Generator",
+        "entrees": {
+          "volumes": {
+            "AI Agentic": 18.0,
+            "Machine Learning": 16.0,
+            "Deep Learning": 15.0
+          },
+          "total": 49.0,
+          "checks": [
+            {
+              "day": "lundi",
+              "count": 2,
+              "conflicts": [
+                {
+                  "courses": [
+                    "AI Agentic",
+                    "Machine Learning"
+                  ],
+                  "start": 10,
+                  "end": 12
+                }
+              ]
+            },
+            {
+              "day": "mardi",
+              "count": 1,
+              "conflicts": []
+            }
+          ]
+        },
+        "resultat": "Bilan du Master\nAI Agentic : 18 h\nMachine Learning : 16 h\nDeep Learning : 15 h\nVolume horaire total : 49 h.\n\nLundi : AI Agentic et Machine Learning se chevauchent de 10 h à 12 h.\nMardi : aucun conflit.\nRecommandation : faire valider un autre créneau par le responsable de formation."
+      }
+    ]
+  }
+]

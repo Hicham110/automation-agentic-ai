@@ -1,0 +1,247 @@
+% !TeX program = xelatex
+% Rapport du TP10. Compiler main.tex deux fois avec XeLaTeX.
+% Conserver les images PNG dans le même dossier que main.tex.
+\documentclass[a4paper,10pt]{article}
+\usepackage{fontspec}
+\usepackage[left=16mm,right=16mm,top=16mm,bottom=16mm,headheight=13pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array,fancyhdr,tikz}
+\usepackage[hidelinks]{hyperref}
+% Identité et année universitaire
+\newcommand{\auteur}{Hicham Ourkiya}
+\newcommand{\encadrante}{Imane Lahbari}
+\newcommand{\annee}{2026--2027}
+\newcommand{\formation}{Master Intelligence Artificielle\\et Sciences de Données}
+\newcommand{\module}{Automation \& Agentic AI}
+\hypersetup{pdftitle={TP10 — Mémoire avancée et RAG},pdfauthor={Hicham Ourkiya}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.045}
+\renewcommand{\arraystretch}{1.29}
+\setlength{\tabcolsep}{5pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Tableau}
+\renewcommand{\refname}{Références}
+\newcommand{\fichier}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\figureleg}[1]{\refstepcounter{figure}\par{\small\textsc{Figure \thefigure} --- #1\par}}
+\newcommand{\tableleg}[1]{\refstepcounter{table}\par{\small\textsc{Tableau \thetable} --- #1\par}}
+\newcommand{\illustration}[3]{\par\smallskip\makebox[\linewidth][c]{\includegraphics[width=#1\linewidth]{#2}}\figureleg{#3}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MIASD -- \module}
+\fancyfoot[L]{\small Université Mohammed Premier -- \annee}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0pt}
+\raggedbottom
+\begin{document}
+
+% Couverture à trois colonnes suivant le modèle fourni.
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{6mm}
+\noindent
+\begin{minipage}[c]{.35\linewidth}\centering
+Royaume du Maroc\\
+Université Mohammed Premier\\
+Faculté des Sciences\\
+Oujda
+\end{minipage}\hfill
+\begin{minipage}[c]{.26\linewidth}\centering
+\includegraphics[height=30mm]{logo.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{.35\linewidth}\centering
+\formation\\
+Année universitaire\\
+\annee
+\end{minipage}
+\par\vspace{3mm}\hrule height 1pt
+\vspace{53mm}
+\hrule height 1.35pt
+\begin{center}
+\vspace{5mm}
+{\fontsize{24}{30}\selectfont\bfseries Mémoire avancée, RAG\\[2mm]et apprentissage continu\par}
+\vspace{4mm}
+{\Large Extension de l’assistant pédagogique multi-agents\par}
+\vspace{1.5mm}
+{\large Recherche documentaire et validation des connaissances\par}
+\vspace{4mm}
+\end{center}
+\hrule height 1.35pt
+\vspace{38mm}
+\begin{center}
+{\Large\bfseries Rapport de travaux pratiques -- TP 10\par}
+\vspace{1mm}
+{\large\module\par}
+\end{center}
+\vspace{4mm}
+\begin{minipage}[t]{.44\linewidth}
+{\large\bfseries Réalisé par :}\par
+\auteur
+\end{minipage}\hfill
+\begin{minipage}[t]{.44\linewidth}
+{\large\bfseries Encadré par :}\par
+Pr. \encadrante
+\end{minipage}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\setcounter{page}{1}
+
+\section{Objectif et architecture}
+Le responsable du Master demande les volumes horaires de trois cours. Une réponse utile doit permettre de refaire le calcul et de retrouver la page qui le justifie. Une seconde demande, celle de la date de dépôt, introduit une difficulté différente. Deux fiches donnent des consignes incompatibles. La date de la demande détermine laquelle citer.
+
+L’extension conserve le superviseur, le Document Agent et les outils du TP9. Le superviseur identifie les spécialités concernées. Le contrôleur du TP10 prépare les sous-questions et sélectionne les passages. Le Document Agent les restitue avec leurs références. Les calculs emploient les outils \fichier{Course_Search} et \fichier{Calculator}. L’interface React donne également accès au studio multi-agents initial.
+
+\subsection{Corpus et provenance}
+\begin{tabularx}{\linewidth}{@{}L{41mm}Y Y@{}}\toprule
+Document & Information exploitée & Usage dans l’assistant\\\midrule
+Énoncé du TP8, p. 1 & Séances, durées et niveau des cours & Recalcul et contrôle du niveau Master\\
+Mini-projet TP9, p. 1 et 4 & Scénario et test T2 & Comparaison avec les résultats attendus\\
+Chapitre 11, p. 2 à 10 & Mémoire, recherche et apprentissage & Questions conceptuelles et comparaison des moteurs\\
+TP10, annexe A, p. 2 & Deux fiches fictives de dépôt & Sélection temporelle des versions\\\bottomrule
+\end{tabularx}
+\tableleg{Sources du corpus initial et rôles respectifs.}
+
+\subsection{Mémoire persistante}
+La base SQLite distingue le propriétaire, l’identifiant logique du fait et son numéro de version. Chaque ligne contient aussi le type, le contenu, la source, le statut, un indice de confiance, la date de création, la fin de validité et la politique d’accès. Les indices 0,50 et 0,99 désignent deux niveaux conventionnels de confiance. Ils ne mesurent pas une probabilité d’exactitude.
+
+Le test crée trois faits et ferme la base. À la réouverture, les trois lignes sont lisibles. Le volume de Machine Learning est vérifié dans le TP9. Celui d’AI Agentic, initialement saisi à 17~h pour provoquer une erreur, est corrigé à 18~h. La note temporaire expire. On obtient six lignes historiques pour deux faits actifs.
+
+\begin{tabularx}{\linewidth}{@{}Y Y Y@{}}\toprule
+Fait & Version initiale & Dernière version\\\midrule
+AI Agentic & 17 h, candidate & 18 h, vérifiée\\
+Machine Learning & 16 h, candidate & 16 h, vérifiée\\
+Note temporaire & Active & Expirée\\\bottomrule
+\end{tabularx}
+\tableleg{Historique conservé après les opérations de validation.}
+
+\subsection{Isolation des données}
+Le navigateur conserve un jeton aléatoire. Le serveur en dérive l’identifiant du propriétaire. Une recherche effectuée avec le profil de Bob ne retrouve ni les faits d’Alice ni le mot témoin placé dans son fichier privé. L’application filtre les passages avant le classement et avant tout appel au modèle. Cette séparation convient à la démonstration locale. Un déploiement partagé nécessiterait des comptes authentifiés et une protection du fichier SQLite.
+
+\newpage
+\section{Recherche augmentée et justification des réponses}
+Le système extrait les pages des PDF, reconnaît les titres numérotés et regroupe les lignes en segments d’environ 770 caractères. Il reprend le titre de la section lorsqu’un passage se poursuit dans un nouveau segment. Chaque segment garde une référence comprenant le nom du fichier, la page et un numéro local. La version et les droits restent associés au texte.
+
+\subsection{Requête sur les volumes horaires}
+Le contrôleur reformule la demande en reprenant les termes du test T2. Il limite la recherche au TP9, puis rapproche le passage trouvé des données du TP8. Le tableau suivant permet de vérifier le calcul indépendamment de l’affichage.
+
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+Cours & Séances & Durée par séance & Volume\\\midrule
+AI Agentic & 6 & 3 h & 18 h\\
+Machine Learning & 8 & 2 h & 16 h\\
+Deep Learning & 5 & 3 h & 15 h\\\midrule
+\textbf{Total} & \textbf{19} & & \textbf{49 h}\\\bottomrule
+\end{tabularx}
+\tableleg{Recalcul à partir de l’énoncé du TP8, p. 1. Les trois produits concordent avec le TP9, p. 4.}
+
+\illustration{.88}{recherche10.png}{Réponse de l’assistant avec le passage du TP9 déplié et les rangs de recherche.}
+
+\newpage
+\section{Stratégies de recherche et graphe de connaissances}
+\subsection{Classement des passages}
+BM25 pondère les termes selon leur fréquence dans le passage, leur rareté dans le corpus et la longueur du segment. Il convient notamment aux acronymes comme RRF. Le moteur vectoriel construit une représentation locale de 1\,039 dimensions. Les 1\,024 premières correspondent au hachage des mots et les quinze dernières à des groupes de termes associés à des notions du cours. Le produit scalaire de deux vecteurs normalisés donne leur similarité cosinus. Cette méthode dépend du vocabulaire prévu et peut confondre deux mots par collision de hachage.
+
+La fusion par rangs réciproques conserve les positions initiales de chaque passage. Pour un passage $d$, les seules listes prises en compte sont celles dans lesquelles $d$ apparaît.
+\[
+ S(d)=\sum_{m\,:\,d\in L_m}\frac{1}{60+r_m(d)}.
+\]
+Un passage classé premier puis troisième reçoit ainsi $1/61+1/63\simeq 0{,}03227$. Les scores bruts de BM25 et du cosinus n’ont pas besoin d’une échelle commune.
+
+\subsection{Décision et abstention}
+La requête « Et les cours ? Et quelle est la date de dépôt ? » produit deux recherches. La première précise que l’on cherche les volumes du TP9. La seconde utilise les fiches applicables à la date choisie. Si les premières preuves sont insuffisantes, le contrôleur essaie la recherche vectorielle puis une recherche hybride enrichie de termes du domaine. La question sur la capitale du Pérou conduit à une abstention après trois tentatives.
+
+Pour les questions ouvertes, le mode Groq peut choisir un indice parmi trois extraits autorisés. L’assistant affiche alors le texte source. Les essais présentés ici utilisent le mode local. Une réponse extractive conserve le libellé original, au prix de passages parfois plus longs que nécessaire.
+
+\subsection{Relations entre les cours et le Master}
+\begin{tabularx}{\linewidth}{@{}Y Y Y L{27mm}@{}}\toprule
+Sujet & Relation & Objet & Justificatif\\\midrule
+AI Agentic & niveau & Master & TP8, p. 1\\
+Machine Learning & niveau & Master & TP8, p. 1\\
+Deep Learning & niveau & Master & TP8, p. 1\\
+AI Agentic & volume horaire & 18 h & TP9, p. 4\\
+Machine Learning & volume horaire & 16 h & TP9, p. 4\\
+Deep Learning & volume horaire & 15 h & TP9, p. 4\\\bottomrule
+\end{tabularx}
+\tableleg{Six triplets associés à leurs passages d’origine.}
+
+À la question « Quels cours du Master ? », le moteur vectoriel place la base des cours du TP8 au premier rang. Le graphe fournit directement la liste des trois sujets ayant pour niveau Master. Le document permet ensuite de contrôler chaque relation. Par exemple, la ligne de Machine Learning donne huit séances de deux heures. Le test T2 du TP9 confirme les 16~h enregistrées dans le graphe.
+
+\newpage
+\section{Versions, retours et correction contrôlée}
+\subsection{Sélection temporelle}
+Les deux fiches de l’annexe A sont fictives. Elles permettent de reproduire une contradiction sans attribuer ces consignes à l’établissement. La borne de début est incluse et la borne de fin est exclue.
+
+\begin{tabularx}{\linewidth}{@{}L{29mm}L{35mm}Y@{}}\toprule
+Date interrogée & Fiche applicable & Consigne restituée\\\midrule
+30 novembre 2026 & v1, archivée & Rapport PDF avant vendredi à 23 h 59.\\
+2 décembre 2026 & v2, vérifiée & Rapport PDF et JSON avant dimanche à 23 h 59.\\\bottomrule
+\end{tabularx}
+\tableleg{Effet du remplacement de la fiche v1 à compter du 1\textsuperscript{er} décembre 2026.}
+
+\subsection{Traitement du retour utilisateur}
+Chaque retour conserve l’identifiant de la demande et une empreinte de la version du corpus accessible. Le service vérifie que le triplet proposé existe, que sa source a été citée dans la réponse et que le fait à corriger appartient au même propriétaire.
+
+La proposition « AI Agentic : 18 h » concorde avec la page 4 du TP9 et avec le calcul $6\times 3$. L’écart provient de la saisie initiale à 17~h. Une nouvelle version conserve la correction. La proposition ultérieure de 52~h ne trouve aucun appui dans le graphe. Le retour reste candidat et la mémoire active reste inchangée.
+
+\subsection{Contrôles avant restitution}
+Pour une réponse calculée, le contrôleur vérifie les valeurs citées et refait la somme. Pour un extrait, il vérifie sa correspondance avec le corpus autorisé. Le test T10 introduit volontairement une référence inconnue. Le contrôleur reconstruit la référence une seule fois à partir des passages sélectionnés.
+
+\begin{tabularx}{\linewidth}{@{}Y Y Y@{}}\toprule
+Injection & Contrôles successifs & Décision\\\midrule
+Erreur au premier passage & Échec puis réussite & Restitution autorisée\\
+Erreur aux deux passages & Deux échecs & \fichier{NEEDS_REVIEW}, validation humaine\\\bottomrule
+\end{tabularx}
+\tableleg{Résultat des deux injections de faute du test T10.}
+
+\subsection{Portée de l’apprentissage}
+Le système apprend ici par conservation des observations et par ajout de versions vérifiées. Les paramètres du modèle restent inchangés. La validation automatique porte sur les faits structurés du graphe. Pour une correction libre visant une nouvelle règle pédagogique, il faut examiner le document de référence avant de modifier les connaissances.
+
+\newpage
+\section{Évaluation expérimentale}
+Les dix tests couvrent la persistance, le versionnement, l’isolation, le calcul sourcé, la recherche hybride, la décomposition, l’abstention, les contradictions, les retours et la correction contrôlée. Les dix assertions de scénario ont réussi. Le fichier \fichier{validation.json} conserve les requêtes, les passages, les contrôles et les résultats.
+
+\illustration{.73}{validation10.png}{Résultats enregistrés et consultables dans l’onglet Évaluation.}
+
+\subsection{Mesures sur six questions}
+Chaque question possède un segment cible. La précision au rang 1 mesure la proportion de cibles placées en tête. Le rappel au rang 3 mesure leur présence parmi les trois premiers passages. Le temps est la moyenne des six médianes, avec quinze essais par question, hors chargement des PDF et appel réseau.
+
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+Moteur & Précision à 1 & Rappel à 3 & Temps moyen\\\midrule
+BM25 & 5/6 & 6/6 & 2,473 ms\\
+Vectoriel & 4/6 & 6/6 & 1,926 ms\\
+Hybride RRF & 5/6 & 6/6 & 1,614 ms\\\bottomrule
+\end{tabularx}
+\tableleg{Mesures locales sur les mêmes questions et le même corpus.}
+
+Les trois moteurs classent mal en première position le passage cible sur les embeddings. Le moteur vectoriel manque aussi le premier rang pour le calcul des heures. L’implémentation calcule les deux classements dans chaque mode afin de conserver les rangs. Les écarts de temps ne permettent donc pas de conclure qu’un algorithme est intrinsèquement plus rapide.
+
+\newpage
+\section{Conclusion}
+L’assistant retrouve les 49~h à partir des trois volumes vérifiés et distingue les consignes de dépôt suivant la date. Les essais montrent aussi pourquoi la meilleure réponse ne peut pas toujours être choisie sur le seul rang du passage. Sur la question des embeddings, une lecture des trois premiers résultats apporte une preuve que le premier résultat seul ne fournit pas.
+
+La prochaine évaluation devrait élargir le jeu de questions à des paraphrases rédigées par plusieurs étudiants et accepter plusieurs passages pertinents par question. Elle permettrait de comparer les vecteurs locaux à un encodeur multilingue sur des formulations absentes du lexique initial.
+
+\section*{Annexe — Protocole de reproduction}
+\begin{tabularx}{\linewidth}{@{}L{10mm}Y L{43mm}@{}}\toprule
+N° & Question de référence & Passage cible\\\midrule
+1 & RRF & Chapitre 11, p. 6, §5\\
+2 & Comment transformer les retours en signal exploitable ? & Chapitre 11, p. 9, §1\\
+3 & Quel est le volume horaire total des trois cours ? & TP9, p. 4, §9\\
+4 & Comment représenter le sens avec des embeddings ? & Chapitre 11, p. 4, §5\\
+5 & Agentic RAG recherche décision & Chapitre 11, p. 7, §1\\
+6 & Quels cours du Master ? & TP8, p. 1, §2\\\bottomrule
+\end{tabularx}
+\tableleg{Questions de comparaison. Les numéros de segments proviennent du découpage local.}
+
+Dans le dossier du projet, sélectionner le noyau Python 3.12 de l’environnement virtuel puis exécuter les cellules de \fichier{TP10.ipynb}. Le script \fichier{validation.py} régénère les preuves dans une base de test temporaire. Le lancement de \fichier{serveur10.py --ouvrir} donne accès à l’interface sur le port 8100.
+
+\begin{thebibliography}{9}
+\bibitem{cours} I. Lahbari, \emph{Chapitre 11 — Mémoire avancée, RAG et apprentissage continu des agents intelligents}, Automation \& Agentic AI, p. 2--10.
+\bibitem{tp8} I. Lahbari, \emph{TP8 — Conception d’un agent intelligent multi-outils}, données des cours, p. 1.
+\bibitem{tp9} I. Lahbari, \emph{TP9 — Extension de l’assistant pédagogique en système multi-agents}, scénario et validation, p. 1 et 4.
+\bibitem{tp10} I. Lahbari, \emph{TP10 — Mémoire avancée, RAG et apprentissage continu}, activités 1 à 8 et annexe A, p. 1--2.
+\end{thebibliography}
+\end{document}

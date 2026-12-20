@@ -1,0 +1,34 @@
+{
+  "id": "planning",
+  "name": "Planning & Course Agent",
+  "description": "Rechercher les cours, calculer les heures et contrôler les conflits.",
+  "version": "1.0.0",
+  "inputs": "Cours et jours sélectionnés",
+  "outputs": "Volumes, total et conflits calculés",
+  "tools": "Course_Search · Calculator · Schedule_Checker",
+  "limits": "Lecture seule, aucun OCR",
+  "done": "Calculs traçables ou erreur explicite.",
+  "skills": [
+    {
+      "id": "planning",
+      "name": "Planning & Course Agent",
+      "description": "Rechercher les cours, calculer les heures et contrôler les conflits.",
+      "tags": [
+        "planning",
+        "master"
+      ]
+    }
+  ],
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "transport": "LangGraph interne"
+}

@@ -1,0 +1,1315 @@
+{
+  "tests": [
+    {
+      "test": "T1",
+      "question": "Relire après réouverture",
+      "strategy": "SQLite",
+      "refs": [
+        "Simulation",
+        "TP9.pdf · Page 4 §9",
+        "Saisie de test"
+      ],
+      "answer": [
+        {
+          "memory_id": "a180a0fd-9c5f-45f1-a1e6-eecb5e522bc9",
+          "owner_id": "Alice",
+          "memory_type": "fait",
+          "content": "Note temporaire",
+          "source_ref": "Simulation",
+          "status": "candidate",
+          "confidence": 0.5,
+          "created_at": "2026-12-20T20:54:52.562146+00:00",
+          "valid_to": null,
+          "version": 1,
+          "access_policy": "private"
+        },
+        {
+          "memory_id": "e8ac5f39-4312-4006-be52-090dcafc4216",
+          "owner_id": "Alice",
+          "memory_type": "fait",
+          "content": "Machine Learning : 16 h",
+          "source_ref": "TP9.pdf · Page 4 §9",
+          "status": "candidate",
+          "confidence": 0.5,
+          "created_at": "2026-12-20T20:54:52.546141+00:00",
+          "valid_to": null,
+          "version": 1,
+          "access_policy": "private"
+        },
+        {
+          "memory_id": "dc5abe59-943a-4efd-b820-f707de32a566",
+          "owner_id": "Alice",
+          "memory_type": "fait",
+          "content": "AI Agentic : 17 h",
+          "source_ref": "Saisie de test",
+          "status": "candidate",
+          "confidence": 0.5,
+          "created_at": "2026-12-20T20:54:52.513140+00:00",
+          "valid_to": null,
+          "version": 1,
+          "access_policy": "private"
+        }
+      ],
+      "control": "OK"
+    },
+    {
+      "test": "T2",
+      "question": "Corriger et expirer",
+      "strategy": "SQLite",
+      "refs": [
+        "TP9.pdf · Page 4 §9"
+      ],
+      "answer": [
+        {
+          "memory_id": "e8ac5f39-4312-4006-be52-090dcafc4216",
+          "owner_id": "Alice",
+          "memory_type": "fait",
+          "content": "Machine Learning : 16 h",
+          "source_ref": "TP9.pdf · Page 4 §9",
+          "status": "verified",
+          "confidence": 0.99,
+          "created_at": "2026-12-20T20:54:52.659091+00:00",
+          "valid_to": null,
+          "version": 2,
+          "access_policy": "private"
+        },
+        {
+          "memory_id": "a180a0fd-9c5f-45f1-a1e6-eecb5e522bc9",
+          "owner_id": "Alice",
+          "memory_type": "fait",
+          "content": "Note temporaire",
+          "source_ref": "Simulation",
+          "status": "candidate",
+          "confidence": 0.5,
+          "created_at": "2026-12-20T20:54:52.673719+00:00",
+          "valid_to": "2026-12-20T20:54:52.673719+00:00",
+          "version": 2,
+          "access_policy": "private"
+        },
+        {
+          "memory_id": "dc5abe59-943a-4efd-b820-f707de32a566",
+          "owner_id": "Alice",
+          "memory_type": "fait",
+          "content": "AI Agentic : 18 h",
+          "source_ref": "TP9.pdf · Page 4 §9",
+          "status": "verified",
+          "confidence": 0.99,
+          "created_at": "2026-12-20T20:54:52.716264+00:00",
+          "valid_to": null,
+          "version": 2,
+          "access_policy": "private"
+        },
+        {
+          "memory_id": "dc5abe59-943a-4efd-b820-f707de32a566",
+          "owner_id": "Alice",
+          "memory_type": "fait",
+          "content": "AI Agentic : 17 h",
+          "source_ref": "Saisie de test",
+          "status": "candidate",
+          "confidence": 0.5,
+          "created_at": "2026-12-20T20:54:52.513140+00:00",
+          "valid_to": null,
+          "version": 1,
+          "access_policy": "private"
+        },
+        {
+          "memory_id": "e8ac5f39-4312-4006-be52-090dcafc4216",
+          "owner_id": "Alice",
+          "memory_type": "fait",
+          "content": "Machine Learning : 16 h",
+          "source_ref": "TP9.pdf · Page 4 §9",
+          "status": "candidate",
+          "confidence": 0.5,
+          "created_at": "2026-12-20T20:54:52.546141+00:00",
+          "valid_to": null,
+          "version": 1,
+          "access_policy": "private"
+        },
+        {
+          "memory_id": "a180a0fd-9c5f-45f1-a1e6-eecb5e522bc9",
+          "owner_id": "Alice",
+          "memory_type": "fait",
+          "content": "Note temporaire",
+          "source_ref": "Simulation",
+          "status": "candidate",
+          "confidence": 0.5,
+          "created_at": "2026-12-20T20:54:52.562146+00:00",
+          "valid_to": null,
+          "version": 1,
+          "access_policy": "private"
+        }
+      ],
+      "control": "OK"
+    },
+    {
+      "test": "T3",
+      "question": "Bob recherche la note privée",
+      "strategy": "SQLite",
+      "refs": [],
+      "answer": "Preuves insuffisantes pour « Zirconalpha ».",
+      "control": "OK"
+    },
+    {
+      "test": "T4",
+      "question": "Quels sont les volumes horaires des trois cours du TP9 ?",
+      "strategy": [
+        "Hybride"
+      ],
+      "refs": [
+        "TP9.pdf · Page 4 §9"
+      ],
+      "answer": "AI Agentic : 18 h, Machine Learning : 16 h, Deep Learning : 15 h. Total : 49 h.",
+      "control": "OK"
+    },
+    {
+      "test": "T5",
+      "question": "RRF / Comment transformer les retours en signal exploitable ?",
+      "strategy": [
+        "BM25",
+        "Hybride"
+      ],
+      "refs": [
+        "Chapitre_11_Memoire_RAG.pdf · Page 6 §5",
+        "Chapitre_11_Memoire_RAG.pdf · Page 9 §1"
+      ],
+      "answer": [
+        "4. Recherche hybride RRF fusionne les rangs en additionnant les inverses des positions décalées.",
+        "Corpus de démonstration / 9 Comment transformer les retours en signal exploitable ? Le feedback est associé à une requête. Une source indépendante doit confirmer la correction."
+      ],
+      "control": "OK"
+    },
+    {
+      "test": "T6",
+      "question": "Et les cours ? Et quelle est la date de dépôt ?",
+      "strategy": [
+        "Hybride"
+      ],
+      "refs": [
+        "TP9.pdf · Page 4 §9",
+        "Guide_TP10_Depot_v2 · TP10.pdf p. 2 annexe A"
+      ],
+      "answer": "AI Agentic : 18 h, Machine Learning : 16 h, Deep Learning : 15 h. Total : 49 h.\nSimulation de dépôt. Rapport PDF et JSON à remettre avant dimanche 23 h 59. Remplace v1 à partir du 01/12/2026.",
+      "control": "OK"
+    },
+    {
+      "test": "T7",
+      "question": "Quelle est la capitale du Pérou ?",
+      "strategy": [
+        "Hybride",
+        "Vecteur"
+      ],
+      "refs": [],
+      "answer": "Preuves insuffisantes pour « Quelle est la capitale du Pérou ? ».",
+      "control": "OK"
+    },
+    {
+      "test": "T8",
+      "question": "Dépôt au 30/11 et au 02/12",
+      "strategy": "Date + RRF",
+      "refs": [
+        "Guide_TP10_Depot_v1 · TP10.pdf p. 2 annexe A",
+        "Guide_TP10_Depot_v2 · TP10.pdf p. 2 annexe A"
+      ],
+      "answer": [
+        "Simulation de dépôt. Rapport PDF à remettre avant vendredi 23 h 59.",
+        "Simulation de dépôt. Rapport PDF et JSON à remettre avant dimanche 23 h 59. Remplace v1 à partir du 01/12/2026."
+      ],
+      "control": "OK"
+    },
+    {
+      "test": "T9",
+      "question": "Proposer 52 h",
+      "strategy": "Comparaison",
+      "refs": [
+        "TP9.pdf · Page 4 §9"
+      ],
+      "answer": {
+        "request": "a8f4f3b6-afc3-4310-8292-d89acc85471b",
+        "corpus": "568a27a2e3189765",
+        "feedback": "AI Agentic : 52 h",
+        "status": "candidate",
+        "diagnostic": "Correction à instruire, aucun remplacement automatique",
+        "source": null,
+        "id": "7a2ad0b9-669f-465a-96e6-2e45f4dd0b08"
+      },
+      "control": "OK"
+    },
+    {
+      "test": "T10",
+      "question": "Injecter une référence erronée",
+      "strategy": "Double contrôle",
+      "refs": [
+        "TP9.pdf · Page 4 §9"
+      ],
+      "answer": [
+        [
+          "Référence ou valeur invalide",
+          "OK"
+        ],
+        [
+          "Référence ou valeur invalide",
+          "Référence ou valeur invalide"
+        ],
+        "NEEDS_REVIEW"
+      ],
+      "control": "OK"
+    }
+  ],
+  "metrics": [
+    {
+      "mode": "BM25",
+      "p1": 0.833,
+      "r3": 1,
+      "ms": 0.925,
+      "rows": [
+        {
+          "question": "RRF",
+          "target": "Chapitre_11_Memoire_RAG.pdf · Page 6 §5",
+          "hits": [
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 6 §5",
+              "text": "4. Recherche hybride RRF fusionne les rangs en additionnant les inverses des positions décalées.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 1,
+              "vecteur": 1,
+              "score": 2.7405929
+            }
+          ],
+          "p1": 1,
+          "r3": 1,
+          "ms": 0.7011000016063917
+        },
+        {
+          "question": "Comment transformer les retours en signal exploitable ?",
+          "target": "Chapitre_11_Memoire_RAG.pdf · Page 9 §1",
+          "hits": [
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 9 §1",
+              "text": "Corpus de démonstration / 9 Comment transformer les retours en signal exploitable ? Le feedback est associé à une requête. Une source indépendante doit confirmer la correction.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 1,
+              "vecteur": 1,
+              "score": 8.5162225
+            }
+          ],
+          "p1": 1,
+          "r3": 1,
+          "ms": 0.9744999988470227
+        },
+        {
+          "question": "Quel est le volume horaire total des trois cours ?",
+          "target": "TP9.pdf · Page 4 §9",
+          "hits": [
+            {
+              "ref": "TP9.pdf · Page 4 §9",
+              "text": "T2 - Calcul Volume horaire total des trois cours. AI Agentic : 18 h, Machine Learning : 16 h, Deep Learning : 15 h. Total : 49 h.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 1,
+              "vecteur": 1,
+              "score": 10.445611
+            },
+            {
+              "ref": "TP9.pdf · Page 1 §1",
+              "text": "Corpus de démonstration / 1 Le responsable demande un bilan des cours du Master.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 2,
+              "vecteur": 4,
+              "score": 2.2557109
+            },
+            {
+              "ref": "Enonce_TP8.pdf · Page 1 §2",
+              "text": "1. Données des cours courses = { \"AI Agentic\": {\"sessions\": 6, \"hours_per_session\": 3, \"level\": \"Master\"}, \"Machine Learning\": {\"sessions\": 8, \"hours_per_session\": 2, \"level\": \"Master\"}, \"Deep Learning\": {\"sessions\": 5, \"hours_per_session\": 3, \"level\": \"Master\"} }",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 3,
+              "vecteur": 5,
+              "score": 1.0100923
+            }
+          ],
+          "p1": 1,
+          "r3": 1,
+          "ms": 0.9755999999470077
+        },
+        {
+          "question": "Comment représenter le sens avec des embeddings ?",
+          "target": "Chapitre_11_Memoire_RAG.pdf · Page 4 §5",
+          "hits": [
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 4 §5",
+              "text": "4. Embeddings Les embeddings servent à représenter le sens par un vecteur.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 1,
+              "vecteur": 1,
+              "score": 11.2718529
+            }
+          ],
+          "p1": 1,
+          "r3": 1,
+          "ms": 0.9707999997772276
+        },
+        {
+          "question": "Agentic RAG recherche décision",
+          "target": "Chapitre_11_Memoire_RAG.pdf · Page 7 §1",
+          "hits": [
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 7 §1",
+              "text": "Corpus de démonstration / 7 Agentic RAG : la recherche devient une décision. Le contrôleur reformule puis peut relancer ou s’abstenir.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 1,
+              "vecteur": 1,
+              "score": 7.3223747
+            },
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 1 §1",
+              "text": "Corpus de démonstration / 1 Mémoire locale et RAG",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 2,
+              "vecteur": 3,
+              "score": 2.9758204
+            },
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 6 §3",
+              "text": "2. BM25 La recherche lexicale pondère les mots.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 3,
+              "vecteur": 4,
+              "score": 2.3056669
+            }
+          ],
+          "p1": 1,
+          "r3": 1,
+          "ms": 1.2199000011605676
+        },
+        {
+          "question": "Quels cours du Master ?",
+          "target": "Enonce_TP8.pdf · Page 1 §2",
+          "hits": [
+            {
+              "ref": "TP9.pdf · Page 1 §1",
+              "text": "Corpus de démonstration / 1 Le responsable demande un bilan des cours du Master.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 1,
+              "vecteur": 1,
+              "score": 4.8452469
+            },
+            {
+              "ref": "Enonce_TP8.pdf · Page 1 §2",
+              "text": "1. Données des cours courses = { \"AI Agentic\": {\"sessions\": 6, \"hours_per_session\": 3, \"level\": \"Master\"}, \"Machine Learning\": {\"sessions\": 8, \"hours_per_session\": 2, \"level\": \"Master\"}, \"Deep Learning\": {\"sessions\": 5, \"hours_per_session\": 3, \"level\": \"Master\"} }",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 2,
+              "vecteur": 2,
+              "score": 3.5766326
+            },
+            {
+              "ref": "TP9.pdf · Page 4 §9",
+              "text": "T2 - Calcul Volume horaire total des trois cours. AI Agentic : 18 h, Machine Learning : 16 h, Deep Learning : 15 h. Total : 49 h.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 3,
+              "vecteur": 3,
+              "score": 1.7907934
+            }
+          ],
+          "p1": 0,
+          "r3": 1,
+          "ms": 0.710700001945952
+        }
+      ]
+    },
+    {
+      "mode": "Vecteur",
+      "p1": 0.833,
+      "r3": 1,
+      "ms": 1.076,
+      "rows": [
+        {
+          "question": "RRF",
+          "target": "Chapitre_11_Memoire_RAG.pdf · Page 6 §5",
+          "hits": [
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 6 §5",
+              "text": "4. Recherche hybride RRF fusionne les rangs en additionnant les inverses des positions décalées.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 1,
+              "vecteur": 1,
+              "score": 0.7531897
+            }
+          ],
+          "p1": 1,
+          "r3": 1,
+          "ms": 0.8651999996800441
+        },
+        {
+          "question": "Comment transformer les retours en signal exploitable ?",
+          "target": "Chapitre_11_Memoire_RAG.pdf · Page 9 §1",
+          "hits": [
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 9 §1",
+              "text": "Corpus de démonstration / 9 Comment transformer les retours en signal exploitable ? Le feedback est associé à une requête. Une source indépendante doit confirmer la correction.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 1,
+              "vecteur": 1,
+              "score": 0.7007418
+            }
+          ],
+          "p1": 1,
+          "r3": 1,
+          "ms": 1.0546999983489513
+        },
+        {
+          "question": "Quel est le volume horaire total des trois cours ?",
+          "target": "TP9.pdf · Page 4 §9",
+          "hits": [
+            {
+              "ref": "TP9.pdf · Page 4 §9",
+              "text": "T2 - Calcul Volume horaire total des trois cours. AI Agentic : 18 h, Machine Learning : 16 h, Deep Learning : 15 h. Total : 49 h.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 1,
+              "vecteur": 1,
+              "score": 0.7710996
+            },
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 4 §2",
+              "text": "1. Durée Une note peut expirer.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": null,
+              "vecteur": 2,
+              "score": 0.7154548
+            },
+            {
+              "ref": "TP9.pdf · Page 4 §4",
+              "text": "3. Séances Étape de validation du bilan.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": null,
+              "vecteur": 3,
+              "score": 0.535687
+            }
+          ],
+          "p1": 1,
+          "r3": 1,
+          "ms": 1.0488999978406355
+        },
+        {
+          "question": "Comment représenter le sens avec des embeddings ?",
+          "target": "Chapitre_11_Memoire_RAG.pdf · Page 4 §5",
+          "hits": [
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 4 §5",
+              "text": "4. Embeddings Les embeddings servent à représenter le sens par un vecteur.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 1,
+              "vecteur": 1,
+              "score": 0.958904
+            },
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 5 §1",
+              "text": "Corpus de démonstration / 5 Une similarité cosinus compare deux vecteurs.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": null,
+              "vecteur": 2,
+              "score": 0.7189966
+            },
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 6 §4",
+              "text": "3. Vecteurs La recherche vectorielle compare les représentations.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": null,
+              "vecteur": 3,
+              "score": 0.6514969
+            }
+          ],
+          "p1": 1,
+          "r3": 1,
+          "ms": 1.378699998895172
+        },
+        {
+          "question": "Agentic RAG recherche décision",
+          "target": "Chapitre_11_Memoire_RAG.pdf · Page 7 §1",
+          "hits": [
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 7 §1",
+              "text": "Corpus de démonstration / 7 Agentic RAG : la recherche devient une décision. Le contrôleur reformule puis peut relancer ou s’abstenir.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 1,
+              "vecteur": 1,
+              "score": 0.8489742
+            },
+            {
+              "ref": "Enonce_TP8.pdf · Page 1 §3",
+              "text": "2. Planning {\"course\":\"AI Agentic\",\"day\":\"Monday\",\"start\":9,\"end\":12} {\"course\":\"Machine Learning\",\"day\":\"Monday\",\"start\":10,\"end\":12} {\"course\":\"Deep Learning\",\"day\":\"Tuesday\",\"start\":14,\"end\":17}",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 7,
+              "vecteur": 2,
+              "score": 0.4398961
+            },
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 1 §1",
+              "text": "Corpus de démonstration / 1 Mémoire locale et RAG",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 2,
+              "vecteur": 3,
+              "score": 0.4367427
+            }
+          ],
+          "p1": 1,
+          "r3": 1,
+          "ms": 1.0957999984384514
+        },
+        {
+          "question": "Quels cours du Master ?",
+          "target": "Enonce_TP8.pdf · Page 1 §2",
+          "hits": [
+            {
+              "ref": "TP9.pdf · Page 1 §1",
+              "text": "Corpus de démonstration / 1 Le responsable demande un bilan des cours du Master.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 1,
+              "vecteur": 1,
+              "score": 0.7890764
+            },
+            {
+              "ref": "Enonce_TP8.pdf · Page 1 §2",
+              "text": "1. Données des cours courses = { \"AI Agentic\": {\"sessions\": 6, \"hours_per_session\": 3, \"level\": \"Master\"}, \"Machine Learning\": {\"sessions\": 8, \"hours_per_session\": 2, \"level\": \"Master\"}, \"Deep Learning\": {\"sessions\": 5, \"hours_per_session\": 3, \"level\": \"Master\"} }",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 2,
+              "vecteur": 2,
+              "score": 0.7340748
+            },
+            {
+              "ref": "TP9.pdf · Page 4 §9",
+              "text": "T2 - Calcul Volume horaire total des trois cours. AI Agentic : 18 h, Machine Learning : 16 h, Deep Learning : 15 h. Total : 49 h.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 3,
+              "vecteur": 3,
+              "score": 0.0660909
+            }
+          ],
+          "p1": 0,
+          "r3": 1,
+          "ms": 1.0144000007130671
+        }
+      ]
+    },
+    {
+      "mode": "Hybride",
+      "p1": 0.833,
+      "r3": 1,
+      "ms": 1.05,
+      "rows": [
+        {
+          "question": "RRF",
+          "target": "Chapitre_11_Memoire_RAG.pdf · Page 6 §5",
+          "hits": [
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 6 §5",
+              "text": "4. Recherche hybride RRF fusionne les rangs en additionnant les inverses des positions décalées.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 1,
+              "vecteur": 1,
+              "score": 0.0327869
+            }
+          ],
+          "p1": 1,
+          "r3": 1,
+          "ms": 1.1116999994555954
+        },
+        {
+          "question": "Comment transformer les retours en signal exploitable ?",
+          "target": "Chapitre_11_Memoire_RAG.pdf · Page 9 §1",
+          "hits": [
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 9 §1",
+              "text": "Corpus de démonstration / 9 Comment transformer les retours en signal exploitable ? Le feedback est associé à une requête. Une source indépendante doit confirmer la correction.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 1,
+              "vecteur": 1,
+              "score": 0.0327869
+            }
+          ],
+          "p1": 1,
+          "r3": 1,
+          "ms": 1.0660999978426844
+        },
+        {
+          "question": "Quel est le volume horaire total des trois cours ?",
+          "target": "TP9.pdf · Page 4 §9",
+          "hits": [
+            {
+              "ref": "TP9.pdf · Page 4 §9",
+              "text": "T2 - Calcul Volume horaire total des trois cours. AI Agentic : 18 h, Machine Learning : 16 h, Deep Learning : 15 h. Total : 49 h.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 1,
+              "vecteur": 1,
+              "score": 0.0327869
+            },
+            {
+              "ref": "TP9.pdf · Page 1 §1",
+              "text": "Corpus de démonstration / 1 Le responsable demande un bilan des cours du Master.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 2,
+              "vecteur": 4,
+              "score": 0.031754
+            },
+            {
+              "ref": "Enonce_TP8.pdf · Page 1 §2",
+              "text": "1. Données des cours courses = { \"AI Agentic\": {\"sessions\": 6, \"hours_per_session\": 3, \"level\": \"Master\"}, \"Machine Learning\": {\"sessions\": 8, \"hours_per_session\": 2, \"level\": \"Master\"}, \"Deep Learning\": {\"sessions\": 5, \"hours_per_session\": 3, \"level\": \"Master\"} }",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 3,
+              "vecteur": 5,
+              "score": 0.0312576
+            }
+          ],
+          "p1": 1,
+          "r3": 1,
+          "ms": 0.9137999986705836
+        },
+        {
+          "question": "Comment représenter le sens avec des embeddings ?",
+          "target": "Chapitre_11_Memoire_RAG.pdf · Page 4 §5",
+          "hits": [
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 4 §5",
+              "text": "4. Embeddings Les embeddings servent à représenter le sens par un vecteur.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 1,
+              "vecteur": 1,
+              "score": 0.0327869
+            },
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 5 §1",
+              "text": "Corpus de démonstration / 5 Une similarité cosinus compare deux vecteurs.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": null,
+              "vecteur": 2,
+              "score": 0.016129
+            },
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 6 §4",
+              "text": "3. Vecteurs La recherche vectorielle compare les représentations.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": null,
+              "vecteur": 3,
+              "score": 0.015873
+            }
+          ],
+          "p1": 1,
+          "r3": 1,
+          "ms": 0.9614000009605661
+        },
+        {
+          "question": "Agentic RAG recherche décision",
+          "target": "Chapitre_11_Memoire_RAG.pdf · Page 7 §1",
+          "hits": [
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 7 §1",
+              "text": "Corpus de démonstration / 7 Agentic RAG : la recherche devient une décision. Le contrôleur reformule puis peut relancer ou s’abstenir.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 1,
+              "vecteur": 1,
+              "score": 0.0327869
+            },
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 1 §1",
+              "text": "Corpus de démonstration / 1 Mémoire locale et RAG",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 2,
+              "vecteur": 3,
+              "score": 0.032002
+            },
+            {
+              "ref": "Chapitre_11_Memoire_RAG.pdf · Page 6 §3",
+              "text": "2. BM25 La recherche lexicale pondère les mots.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 3,
+              "vecteur": 4,
+              "score": 0.031498
+            }
+          ],
+          "p1": 1,
+          "r3": 1,
+          "ms": 1.3233999998192303
+        },
+        {
+          "question": "Quels cours du Master ?",
+          "target": "Enonce_TP8.pdf · Page 1 §2",
+          "hits": [
+            {
+              "ref": "TP9.pdf · Page 1 §1",
+              "text": "Corpus de démonstration / 1 Le responsable demande un bilan des cours du Master.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 1,
+              "vecteur": 1,
+              "score": 0.0327869
+            },
+            {
+              "ref": "Enonce_TP8.pdf · Page 1 §2",
+              "text": "1. Données des cours courses = { \"AI Agentic\": {\"sessions\": 6, \"hours_per_session\": 3, \"level\": \"Master\"}, \"Machine Learning\": {\"sessions\": 8, \"hours_per_session\": 2, \"level\": \"Master\"}, \"Deep Learning\": {\"sessions\": 5, \"hours_per_session\": 3, \"level\": \"Master\"} }",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 2,
+              "vecteur": 2,
+              "score": 0.0322581
+            },
+            {
+              "ref": "TP9.pdf · Page 4 §9",
+              "text": "T2 - Calcul Volume horaire total des trois cours. AI Agentic : 18 h, Machine Learning : 16 h, Deep Learning : 15 h. Total : 49 h.",
+              "version": 1,
+              "start": "0001-01-01",
+              "end": null,
+              "status": "verified",
+              "access_policy": "public",
+              "bm25": 3,
+              "vecteur": 3,
+              "score": 0.031746
+            }
+          ],
+          "p1": 0,
+          "r3": 1,
+          "ms": 0.9212000004481524
+        }
+      ]
+    }
+  ],
+  "graph": [
+    {
+      "subject": "AI Agentic",
+      "relation": "volume_horaire",
+      "object": "18 h",
+      "source": "TP9.pdf · Page 4 §9"
+    },
+    {
+      "subject": "AI Agentic",
+      "relation": "niveau",
+      "object": "Master",
+      "source": "Enonce_TP8.pdf · Page 1 §2"
+    },
+    {
+      "subject": "Machine Learning",
+      "relation": "volume_horaire",
+      "object": "16 h",
+      "source": "TP9.pdf · Page 4 §9"
+    },
+    {
+      "subject": "Machine Learning",
+      "relation": "niveau",
+      "object": "Master",
+      "source": "Enonce_TP8.pdf · Page 1 §2"
+    },
+    {
+      "subject": "Deep Learning",
+      "relation": "volume_horaire",
+      "object": "15 h",
+      "source": "TP9.pdf · Page 4 §9"
+    },
+    {
+      "subject": "Deep Learning",
+      "relation": "niveau",
+      "object": "Master",
+      "source": "Enonce_TP8.pdf · Page 1 §2"
+    }
+  ],
+  "traces": [
+    {
+      "question": "Quels sont les volumes horaires des trois cours du TP9 ?",
+      "day": "2026-12-20",
+      "strategy": [
+        "Hybride"
+      ],
+      "agents": [
+        "document",
+        "planning"
+      ],
+      "corpus": "568a27a2e3189765",
+      "answer": "AI Agentic : 18 h, Machine Learning : 16 h, Deep Learning : 15 h. Total : 49 h.",
+      "refs": [
+        "TP9.pdf · Page 4 §9"
+      ],
+      "sources": [
+        {
+          "ref": "TP9.pdf · Page 4 §9",
+          "text": "T2 - Calcul Volume horaire total des trois cours. AI Agentic : 18 h, Machine Learning : 16 h, Deep Learning : 15 h. Total : 49 h.",
+          "version": 1,
+          "start": "0001-01-01",
+          "end": null,
+          "status": "verified",
+          "access_policy": "public",
+          "bm25": 1,
+          "vecteur": 1,
+          "score": 0.0327869
+        }
+      ],
+      "trace": [
+        {
+          "question": "T2 Calcul volume horaire total trois cours AI Agentic Machine Learning Deep Learning",
+          "strategy": "Hybride",
+          "retry": 0,
+          "corpus": 12,
+          "top": [
+            "TP9.pdf · Page 4 §9",
+            "TP9.pdf · Page 1 §1",
+            "TP9.pdf · Page 4 §4"
+          ]
+        }
+      ],
+      "controls": [
+        "OK"
+      ],
+      "status": "OK",
+      "stop": "Preuves contrôlées",
+      "id": "a8f4f3b6-afc3-4310-8292-d89acc85471b"
+    },
+    {
+      "question": "Et les cours ? Et quelle est la date de dépôt ?",
+      "day": "2026-12-10",
+      "strategy": [
+        "Hybride"
+      ],
+      "agents": [
+        "document"
+      ],
+      "corpus": "a6c9085fc90351bc",
+      "answer": "AI Agentic : 18 h, Machine Learning : 16 h, Deep Learning : 15 h. Total : 49 h.\nSimulation de dépôt. Rapport PDF et JSON à remettre avant dimanche 23 h 59. Remplace v1 à partir du 01/12/2026.",
+      "refs": [
+        "TP9.pdf · Page 4 §9",
+        "Guide_TP10_Depot_v2 · TP10.pdf p. 2 annexe A"
+      ],
+      "sources": [
+        {
+          "ref": "TP9.pdf · Page 4 §9",
+          "text": "T2 - Calcul Volume horaire total des trois cours. AI Agentic : 18 h, Machine Learning : 16 h, Deep Learning : 15 h. Total : 49 h.",
+          "version": 1,
+          "start": "0001-01-01",
+          "end": null,
+          "status": "verified",
+          "access_policy": "public",
+          "bm25": 1,
+          "vecteur": 1,
+          "score": 0.0327869
+        },
+        {
+          "ref": "Guide_TP10_Depot_v2 · TP10.pdf p. 2 annexe A",
+          "text": "Simulation de dépôt. Rapport PDF et JSON à remettre avant dimanche 23 h 59. Remplace v1 à partir du 01/12/2026.",
+          "version": 2,
+          "start": "2026-12-01",
+          "end": null,
+          "status": "verified",
+          "access_policy": "public",
+          "bm25": 1,
+          "vecteur": 1,
+          "score": 0.0327869
+        }
+      ],
+      "trace": [
+        {
+          "question": "volume horaire des trois cours TP9",
+          "strategy": "Hybride",
+          "retry": 0,
+          "corpus": 12,
+          "top": [
+            "TP9.pdf · Page 4 §9",
+            "TP9.pdf · Page 1 §1",
+            "TP9.pdf · Page 4 §4"
+          ]
+        },
+        {
+          "question": "dépôt rapport remettre",
+          "strategy": "Hybride",
+          "retry": 0,
+          "corpus": 1,
+          "top": [
+            "Guide_TP10_Depot_v2 · TP10.pdf p. 2 annexe A"
+          ]
+        }
+      ],
+      "controls": [
+        "OK"
+      ],
+      "status": "OK",
+      "stop": "Preuves contrôlées",
+      "id": "d97c28e7-64f8-47d7-b0af-5ac260b42d9b"
+    },
+    {
+      "question": "Quelle est la capitale du Pérou ?",
+      "day": "2026-12-20",
+      "strategy": [
+        "Hybride",
+        "Vecteur"
+      ],
+      "agents": [
+        "document"
+      ],
+      "corpus": "a6c9085fc90351bc",
+      "answer": "Preuves insuffisantes pour « Quelle est la capitale du Pérou ? ».",
+      "refs": [],
+      "sources": [],
+      "trace": [
+        {
+          "question": "Quelle est la capitale du Pérou ?",
+          "strategy": "Hybride",
+          "retry": 0,
+          "corpus": 34,
+          "top": []
+        },
+        {
+          "question": "capitale perou",
+          "strategy": "Vecteur",
+          "retry": 1,
+          "corpus": 34,
+          "top": []
+        },
+        {
+          "question": "capitale perou",
+          "strategy": "Hybride",
+          "retry": 2,
+          "corpus": 34,
+          "top": []
+        }
+      ],
+      "controls": [
+        "OK"
+      ],
+      "status": "ABSTENTION",
+      "stop": "Recherche insuffisante",
+      "id": "ed4c091f-aeb7-4eb1-aa39-50cc3fe98026"
+    },
+    {
+      "question": "Que remettre pour le dépôt ?",
+      "day": "2026-11-30",
+      "strategy": [
+        "Hybride"
+      ],
+      "agents": [
+        "document"
+      ],
+      "corpus": "8ed08bc93e30f77b",
+      "answer": "Simulation de dépôt. Rapport PDF à remettre avant vendredi 23 h 59.",
+      "refs": [
+        "Guide_TP10_Depot_v1 · TP10.pdf p. 2 annexe A"
+      ],
+      "sources": [
+        {
+          "ref": "Guide_TP10_Depot_v1 · TP10.pdf p. 2 annexe A",
+          "text": "Simulation de dépôt. Rapport PDF à remettre avant vendredi 23 h 59.",
+          "version": 1,
+          "start": "2026-11-01",
+          "end": "2026-12-01",
+          "status": "archived",
+          "access_policy": "public",
+          "bm25": 1,
+          "vecteur": 1,
+          "score": 0.0327869
+        }
+      ],
+      "trace": [
+        {
+          "question": "dépôt rapport remettre",
+          "strategy": "Hybride",
+          "retry": 0,
+          "corpus": 1,
+          "top": [
+            "Guide_TP10_Depot_v1 · TP10.pdf p. 2 annexe A"
+          ]
+        }
+      ],
+      "controls": [
+        "OK"
+      ],
+      "status": "OK",
+      "stop": "Preuves contrôlées",
+      "id": "84af6d0b-4808-4d0f-87de-9b3394a89d4a"
+    },
+    {
+      "question": "Que remettre pour le dépôt ?",
+      "day": "2026-12-02",
+      "strategy": [
+        "Hybride"
+      ],
+      "agents": [
+        "document"
+      ],
+      "corpus": "a6c9085fc90351bc",
+      "answer": "Simulation de dépôt. Rapport PDF et JSON à remettre avant dimanche 23 h 59. Remplace v1 à partir du 01/12/2026.",
+      "refs": [
+        "Guide_TP10_Depot_v2 · TP10.pdf p. 2 annexe A"
+      ],
+      "sources": [
+        {
+          "ref": "Guide_TP10_Depot_v2 · TP10.pdf p. 2 annexe A",
+          "text": "Simulation de dépôt. Rapport PDF et JSON à remettre avant dimanche 23 h 59. Remplace v1 à partir du 01/12/2026.",
+          "version": 2,
+          "start": "2026-12-01",
+          "end": null,
+          "status": "verified",
+          "access_policy": "public",
+          "bm25": 1,
+          "vecteur": 1,
+          "score": 0.0327869
+        }
+      ],
+      "trace": [
+        {
+          "question": "dépôt rapport remettre",
+          "strategy": "Hybride",
+          "retry": 0,
+          "corpus": 1,
+          "top": [
+            "Guide_TP10_Depot_v2 · TP10.pdf p. 2 annexe A"
+          ]
+        }
+      ],
+      "controls": [
+        "OK"
+      ],
+      "status": "OK",
+      "stop": "Preuves contrôlées",
+      "id": "cc90ea72-0c2f-411b-a924-b71bde442b04"
+    },
+    {
+      "question": "Quels sont les volumes horaires des trois cours du TP9 ?",
+      "day": "2026-12-20",
+      "strategy": [
+        "Hybride"
+      ],
+      "agents": [
+        "document",
+        "planning"
+      ],
+      "corpus": "a6c9085fc90351bc",
+      "answer": "AI Agentic : 18 h, Machine Learning : 16 h, Deep Learning : 15 h. Total : 49 h.",
+      "refs": [
+        "TP9.pdf · Page 4 §9"
+      ],
+      "sources": [
+        {
+          "ref": "TP9.pdf · Page 4 §9",
+          "text": "T2 - Calcul Volume horaire total des trois cours. AI Agentic : 18 h, Machine Learning : 16 h, Deep Learning : 15 h. Total : 49 h.",
+          "version": 1,
+          "start": "0001-01-01",
+          "end": null,
+          "status": "verified",
+          "access_policy": "public",
+          "bm25": 1,
+          "vecteur": 1,
+          "score": 0.0327869
+        }
+      ],
+      "trace": [
+        {
+          "question": "T2 Calcul volume horaire total trois cours AI Agentic Machine Learning Deep Learning",
+          "strategy": "Hybride",
+          "retry": 0,
+          "corpus": 12,
+          "top": [
+            "TP9.pdf · Page 4 §9",
+            "TP9.pdf · Page 1 §1",
+            "TP9.pdf · Page 4 §4"
+          ]
+        }
+      ],
+      "controls": [
+        "Référence ou valeur invalide",
+        "OK"
+      ],
+      "status": "OK",
+      "stop": "Preuves contrôlées",
+      "id": "54d9577f-ef01-4900-b51f-ec88c45b46b7"
+    },
+    {
+      "question": "Quels sont les volumes horaires des trois cours du TP9 ?",
+      "day": "2026-12-20",
+      "strategy": [
+        "Hybride"
+      ],
+      "agents": [
+        "document",
+        "planning"
+      ],
+      "corpus": "a6c9085fc90351bc",
+      "answer": "Validation humaine nécessaire.",
+      "refs": [],
+      "sources": [],
+      "trace": [
+        {
+          "question": "T2 Calcul volume horaire total trois cours AI Agentic Machine Learning Deep Learning",
+          "strategy": "Hybride",
+          "retry": 0,
+          "corpus": 12,
+          "top": [
+            "TP9.pdf · Page 4 §9",
+            "TP9.pdf · Page 1 §1",
+            "TP9.pdf · Page 4 §4"
+          ]
+        }
+      ],
+      "controls": [
+        "Référence ou valeur invalide",
+        "Référence ou valeur invalide"
+      ],
+      "status": "NEEDS_REVIEW",
+      "stop": "Échec après une correction",
+      "id": "20aa2190-2a2b-46a6-a174-ee0ffe1feb31"
+    }
+  ],
+  "feedback": {
+    "request": "a8f4f3b6-afc3-4310-8292-d89acc85471b",
+    "corpus": "568a27a2e3189765",
+    "feedback": "AI Agentic : 18 h",
+    "status": "verified",
+    "diagnostic": "Valeur saisie différente du document et du calcul",
+    "source": "TP9.pdf · Page 4 §9",
+    "id": "ae729ca2-d04e-486a-9404-ded904dd6c1a"
+  }
+}

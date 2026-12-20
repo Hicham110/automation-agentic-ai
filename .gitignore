@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.sqlite*
+*.db
+*.log
+configuration_locale.txt
+sessions/
+node_modules/
+.vscode/
+*.pem
+*.key

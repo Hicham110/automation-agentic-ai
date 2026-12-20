@@ -1,0 +1,244 @@
+[
+  {
+    "id": "document",
+    "name": "Document Agent",
+    "description": "Retrouver les sources pertinentes et leurs versions.",
+    "version": "1.0.0",
+    "inputs": "Question et extraits autorisés",
+    "outputs": "Passages cités et horaires documentaires",
+    "tools": "TP7 · recherche · pypdf · A2A",
+    "limits": "Pas de validation de planning ni de structuration OCR",
+    "done": "Une preuve est citée ou l’absence est signalée.",
+    "skills": [
+      {
+        "id": "document",
+        "name": "Document Agent",
+        "description": "Retrouver les sources pertinentes et leurs versions.",
+        "tags": [
+          "document",
+          "master"
+        ]
+      }
+    ],
+    "defaultInputModes": [
+      "text/plain",
+      "application/json"
+    ],
+    "defaultOutputModes": [
+      "application/json"
+    ],
+    "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+    },
+    "transport": "A2A · JSON-RPC",
+    "protocolVersion": "0.3.0",
+    "preferredTransport": "JSONRPC",
+    "url": "http://127.0.0.1:8099/a2a"
+  },
+  {
+    "id": "ocr",
+    "name": "Multimodal / OCR Agent",
+    "description": "Lire les horaires d’un scan et isoler les champs incertains.",
+    "version": "1.0.0",
+    "inputs": "Image PNG, JPEG ou page PDF",
+    "outputs": "Texte brut, confiance et créneaux provisoires",
+    "tools": "RapidOCR · ONNX Runtime",
+    "limits": "Ne jamais inventer une heure manquante",
+    "done": "Chaque valeur a une source ou le statut inconnu.",
+    "skills": [
+      {
+        "id": "ocr",
+        "name": "Multimodal / OCR Agent",
+        "description": "Lire les horaires d’un scan et isoler les champs incertains.",
+        "tags": [
+          "ocr",
+          "master"
+        ]
+      }
+    ],
+    "defaultInputModes": [
+      "image/png",
+      "image/jpeg",
+      "application/pdf"
+    ],
+    "defaultOutputModes": [
+      "application/json"
+    ],
+    "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+    },
+    "transport": "LangGraph interne"
+  },
+  {
+    "id": "planning",
+    "name": "Planning & Course Agent",
+    "description": "Rechercher les cours, calculer les heures et contrôler les conflits.",
+    "version": "1.0.0",
+    "inputs": "Cours et jours sélectionnés",
+    "outputs": "Volumes, total et conflits calculés",
+    "tools": "Course_Search · Calculator · Schedule_Checker",
+    "limits": "Lecture seule, aucun OCR",
+    "done": "Calculs traçables ou erreur explicite.",
+    "skills": [
+      {
+        "id": "planning",
+        "name": "Planning & Course Agent",
+        "description": "Rechercher les cours, calculer les heures et contrôler les conflits.",
+        "tags": [
+          "planning",
+          "master"
+        ]
+      }
+    ],
+    "defaultInputModes": [
+      "text/plain",
+      "application/json"
+    ],
+    "defaultOutputModes": [
+      "application/json"
+    ],
+    "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+    },
+    "transport": "LangGraph interne"
+  },
+  {
+    "id": "reporter",
+    "name": "Reporter Agent",
+    "description": "Consolider le bilan et les sources vérifiées.",
+    "version": "1.0.0",
+    "inputs": "État validé et traces",
+    "outputs": "Rapport téléchargeable",
+    "tools": "Report_Generator · TP8",
+    "limits": "Aucun envoi externe",
+    "done": "Rapport produit avec limites et décisions en attente.",
+    "skills": [
+      {
+        "id": "reporter",
+        "name": "Reporter Agent",
+        "description": "Consolider le bilan et les sources vérifiées.",
+        "tags": [
+          "reporter",
+          "master"
+        ]
+      }
+    ],
+    "defaultInputModes": [
+      "text/plain",
+      "application/json"
+    ],
+    "defaultOutputModes": [
+      "application/json"
+    ],
+    "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+    },
+    "transport": "LangGraph interne"
+  },
+  {
+    "id": "sensor",
+    "name": "Classroom Sensor Agent",
+    "description": "Évaluer la salle et transmettre les écarts observés.",
+    "version": "1.0.0",
+    "inputs": "Mesures simulées et seuils",
+    "outputs": "Constats datés pour la validation",
+    "tools": "Simulateur IoT",
+    "limits": "Aucune commande physique",
+    "done": "Mesures, provenance et écarts enregistrés.",
+    "skills": [
+      {
+        "id": "sensor",
+        "name": "Classroom Sensor Agent",
+        "description": "Évaluer la salle et transmettre les écarts observés.",
+        "tags": [
+          "sensor",
+          "master"
+        ]
+      }
+    ],
+    "defaultInputModes": [
+      "text/plain",
+      "application/json"
+    ],
+    "defaultOutputModes": [
+      "application/json"
+    ],
+    "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+    },
+    "transport": "LangGraph interne"
+  },
+  {
+    "id": "supervisor",
+    "name": "Supervisor Agent",
+    "description": "Décomposer la demande, attribuer les tâches et suivre leur état.",
+    "version": "1.0.0",
+    "inputs": "Question, session, pièces jointes",
+    "outputs": "Plan, contrats et bilan des tâches",
+    "tools": "LangGraph · Groq · Contract Net",
+    "limits": "Aucune écriture dans le planning",
+    "done": "Toutes les tâches ont un résultat ou une escalade.",
+    "skills": [
+      {
+        "id": "supervisor",
+        "name": "Supervisor Agent",
+        "description": "Décomposer la demande, attribuer les tâches et suivre leur état.",
+        "tags": [
+          "supervisor",
+          "master"
+        ]
+      }
+    ],
+    "defaultInputModes": [
+      "text/plain",
+      "application/json"
+    ],
+    "defaultOutputModes": [
+      "application/json"
+    ],
+    "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+    },
+    "transport": "LangGraph interne"
+  },
+  {
+    "id": "validation",
+    "name": "Validation Agent",
+    "description": "Comparer les sources et bloquer toute modification.",
+    "version": "1.0.0",
+    "inputs": "Documents, planning, mesures et OCR",
+    "outputs": "Divergences, inconnues et demande de validation",
+    "tools": "Fusion tardive · règles de contrôle",
+    "limits": "Aucune approbation automatique",
+    "done": "Chaque divergence ou échec est signalé.",
+    "skills": [
+      {
+        "id": "validation",
+        "name": "Validation Agent",
+        "description": "Comparer les sources et bloquer toute modification.",
+        "tags": [
+          "validation",
+          "master"
+        ]
+      }
+    ],
+    "defaultInputModes": [
+      "text/plain",
+      "application/json"
+    ],
+    "defaultOutputModes": [
+      "application/json"
+    ],
+    "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+    },
+    "transport": "LangGraph interne"
+  }
+]

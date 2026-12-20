@@ -1,0 +1,37 @@
+{
+  "id": "document",
+  "name": "Document Agent",
+  "description": "Retrouver les sources pertinentes et leurs versions.",
+  "version": "1.0.0",
+  "inputs": "Question et extraits autorisés",
+  "outputs": "Passages cités et horaires documentaires",
+  "tools": "TP7 · recherche · pypdf · A2A",
+  "limits": "Pas de validation de planning ni de structuration OCR",
+  "done": "Une preuve est citée ou l’absence est signalée.",
+  "skills": [
+    {
+      "id": "document",
+      "name": "Document Agent",
+      "description": "Retrouver les sources pertinentes et leurs versions.",
+      "tags": [
+        "document",
+        "master"
+      ]
+    }
+  ],
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "transport": "A2A · JSON-RPC",
+  "protocolVersion": "0.3.0",
+  "preferredTransport": "JSONRPC",
+  "url": "http://127.0.0.1:8099/a2a"
+}

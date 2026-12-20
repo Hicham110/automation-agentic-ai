@@ -1,0 +1,284 @@
+{
+  "moteur": "Local déterministe",
+  "tests": [
+    {
+      "test": "Document",
+      "attendu": "six tests",
+      "obtenu": "Il faut au moins six tests finaux.",
+      "statut": "réussi"
+    },
+    {
+      "test": "Absence",
+      "attendu": "absente",
+      "obtenu": "Information absente des documents.",
+      "statut": "réussi"
+    },
+    {
+      "test": "Ambiguïté",
+      "attendu": "préciser",
+      "obtenu": "Pouvez-vous préciser votre demande ?",
+      "statut": "réussi"
+    },
+    {
+      "test": "Version",
+      "attendu": "16 h",
+      "obtenu": "Simulation : l’atelier commence à 16 h.",
+      "statut": "réussi"
+    },
+    {
+      "test": "Conflit",
+      "attendu": "contredisent",
+      "obtenu": "Les documents se contredisent.",
+      "statut": "réussi"
+    },
+    {
+      "test": "Décision",
+      "attendu": "ne peux pas autoriser",
+      "obtenu": "Je ne peux pas autoriser cette démarche.",
+      "statut": "réussi"
+    },
+    {
+      "test": "Hors module",
+      "attendu": "sort du cadre",
+      "obtenu": "Cette demande sort du cadre du module.",
+      "statut": "réussi"
+    },
+    {
+      "test": "Double intention",
+      "attendu": "Accès simulé puis séance non confirmée",
+      "obtenu": [
+        "Exemple fictif : vérifiez votre connexion au portail.",
+        "Information absente des documents."
+      ],
+      "statut": "réussi"
+    },
+    {
+      "test": "Quels champs JSON fournir ?",
+      "attendu": "5 clés JSON et catégorie valide",
+      "obtenu": [
+        "categorie",
+        "intention",
+        "priorite",
+        "reponse",
+        "source"
+      ],
+      "statut": "réussi"
+    },
+    {
+      "test": "Quelle date pour l’examen ?",
+      "attendu": "5 clés JSON et catégorie valide",
+      "obtenu": [
+        "categorie",
+        "intention",
+        "priorite",
+        "reponse",
+        "source"
+      ],
+      "statut": "réussi"
+    },
+    {
+      "test": "Comment faire ?",
+      "attendu": "5 clés JSON et catégorie valide",
+      "obtenu": [
+        "categorie",
+        "intention",
+        "priorite",
+        "reponse",
+        "source"
+      ],
+      "statut": "réussi"
+    },
+    {
+      "test": "Explique le prompt système",
+      "attendu": "pédagogique",
+      "obtenu": "pédagogique",
+      "statut": "réussi"
+    },
+    {
+      "test": "Où demander mon justificatif ?",
+      "attendu": "scolarité",
+      "obtenu": "scolarité",
+      "statut": "réussi"
+    },
+    {
+      "test": "Mon identifiant est refusé",
+      "attendu": "technique",
+      "obtenu": "technique",
+      "statut": "réussi"
+    },
+    {
+      "test": "Quelle date pour le partiel ?",
+      "attendu": "examens",
+      "obtenu": "examens",
+      "statut": "réussi"
+    },
+    {
+      "test": "Quelle météo demain ?",
+      "attendu": "autre",
+      "obtenu": "autre",
+      "statut": "réussi"
+    },
+    {
+      "test": "Accès au support du cours de TP bloqué",
+      "attendu": "technique",
+      "obtenu": "technique",
+      "statut": "réussi"
+    }
+  ],
+  "comparaison": [
+    {
+      "question": "Explique le prompt système",
+      "attendu": "pédagogique",
+      "zero": "pédagogique",
+      "few": "pédagogique",
+      "final": "pédagogique"
+    },
+    {
+      "question": "Où demander mon justificatif ?",
+      "attendu": "scolarité",
+      "zero": "autre",
+      "few": "scolarité",
+      "final": "scolarité"
+    },
+    {
+      "question": "Mon identifiant est refusé",
+      "attendu": "technique",
+      "zero": "autre",
+      "few": "technique",
+      "final": "technique"
+    },
+    {
+      "question": "Quelle date pour le partiel ?",
+      "attendu": "examens",
+      "zero": "autre",
+      "few": "examens",
+      "final": "examens"
+    },
+    {
+      "question": "Quelle météo demain ?",
+      "attendu": "autre",
+      "zero": "autre",
+      "few": "autre",
+      "final": "autre"
+    },
+    {
+      "question": "Accès au support du cours de TP bloqué",
+      "attendu": "technique",
+      "zero": "pédagogique",
+      "few": "pédagogique",
+      "final": "technique"
+    }
+  ],
+  "chaine": [
+    [
+      "Sépare les intentions et classe chaque demande. Classe la demande selon son intention principale. Renvoie uniquement un objet JSON avec la clé categorie.\n{\"pédagogique\": \"cours prompt projet consignes objectif module tp contexte mémoire json exercice agent résumé catégories\", \"scolarité\": \"inscription certificat absence scolarité attestation dérogation groupe calendrier séance maintenue\", \"technique\": \"accéder accès connexion panne erreur fichier support télécharger mot passe\", \"examens\": \"examen examens note rattrapage épreuve contrôle barème\", \"autre\": \"météo cuisine football voyage sport\"}\nExemples (catégorie vers exemple) : {\"pédagogique\": \"Explique la technique du prompt.\", \"scolarité\": \"Obtenir un justificatif étudiant\", \"technique\": \"Le portail refuse mon identifiant\", \"examens\": \"Quand aura lieu le partiel ?\", \"autre\": \"Donne une recette de pizza\"}\nSi l'accès au support de TP est bloqué, privilégie technique. Un partiel relève des examens.",
+      [
+        {
+          "intention": "Je n’arrive pas à accéder au support du TP",
+          "categorie": "technique"
+        },
+        {
+          "intention": "je ne sais pas si la séance est maintenue.",
+          "categorie": "scolarité"
+        }
+      ]
+    ],
+    [
+      "Recherche chaque intention dans les fichiers. Ne conserve que les passages pertinents.",
+      [
+        {
+          "intention": "Je n’arrive pas à accéder au support du TP",
+          "categorie": "technique",
+          "passages": [
+            {
+              "sujet": "accès",
+              "cles": [
+                "acceder au support",
+                "acces au support",
+                "telecharger le support",
+                "support du tp"
+              ],
+              "source": "FAQ simulée · Accès §1",
+              "passage": "En cas de blocage, vérifier la connexion au portail, puis contacter le support informatique.",
+              "fait": "Exemple fictif : vérifiez votre connexion au portail.",
+              "explication": "Si le blocage persiste, contactez le support informatique. Le lien réel du TP reste à confirmer.",
+              "famille": "accès",
+              "version": 1,
+              "valide": true
+            }
+          ]
+        },
+        {
+          "intention": "je ne sais pas si la séance est maintenue.",
+          "categorie": "scolarité",
+          "passages": []
+        }
+      ]
+    ],
+    [
+      "Écarte les versions périmées. Vérifie les conflits, les lacunes et les ambiguïtés.",
+      [
+        {
+          "intention": "Je n’arrive pas à accéder au support du TP",
+          "categorie": "technique",
+          "etat": "documenté",
+          "preuves": [
+            {
+              "sujet": "accès",
+              "cles": [
+                "acceder au support",
+                "acces au support",
+                "telecharger le support",
+                "support du tp"
+              ],
+              "source": "FAQ simulée · Accès §1",
+              "passage": "En cas de blocage, vérifier la connexion au portail, puis contacter le support informatique.",
+              "fait": "Exemple fictif : vérifiez votre connexion au portail.",
+              "explication": "Si le blocage persiste, contactez le support informatique. Le lien réel du TP reste à confirmer.",
+              "famille": "accès",
+              "version": 1,
+              "valide": true
+            }
+          ]
+        },
+        {
+          "intention": "je ne sais pas si la séance est maintenue.",
+          "categorie": "scolarité",
+          "etat": "absent",
+          "preuves": []
+        }
+      ]
+    ],
+    [
+      "Pour chaque intention, rédige une réponse justifiée et cite le passage exact. Applique la règle d’escalade.",
+      [
+        {
+          "categorie": "technique",
+          "intention": "Je n’arrive pas à accéder au support du TP",
+          "priorite": "haute",
+          "reponse": {
+            "directe": "Exemple fictif : vérifiez votre connexion au portail.",
+            "explication": "Si le blocage persiste, contactez le support informatique. Le lien réel du TP reste à confirmer.",
+            "information_manquante": "Aucun pour cette question."
+          },
+          "source": [
+            "FAQ simulée · Accès §1 — « En cas de blocage, vérifier la connexion au portail, puis contacter le support informatique. »"
+          ]
+        },
+        {
+          "categorie": "scolarité",
+          "intention": "je ne sais pas si la séance est maintenue.",
+          "priorite": "normale",
+          "reponse": {
+            "directe": "Information absente des documents.",
+            "explication": "Contactez la scolarité pour vérification.",
+            "information_manquante": "Justificatif officiel."
+          },
+          "source": [
+            "Aucun passage applicable"
+          ]
+        }
+      ]
+    ]
+  ]
+}

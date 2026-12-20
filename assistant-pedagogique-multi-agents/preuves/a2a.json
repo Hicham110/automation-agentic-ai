@@ -1,0 +1,102 @@
+{
+  "requete": {
+    "jsonrpc": "2.0",
+    "id": "b71606b5-0314-4d60-8b47-8406c317e376",
+    "method": "message/send",
+    "params": {
+      "message": {
+        "kind": "message",
+        "messageId": "58c0028a-eca3-41c1-a1aa-b5412e39a05e",
+        "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+        "role": "user",
+        "parts": [
+          {
+            "kind": "data",
+            "data": {
+              "question": "Prépare un bilan pédagogique global des trois cours. Compare les documents, le planning TP8 et le scan, les conflits du lundi et du mardi et les mesures de salle.",
+              "planning": true,
+              "extraits": []
+            }
+          }
+        ]
+      }
+    }
+  },
+  "retour": {
+    "jsonrpc": "2.0",
+    "id": "b71606b5-0314-4d60-8b47-8406c317e376",
+    "result": {
+      "id": "6f77a743-a2f0-4829-abd6-e2f9d452006e",
+      "contextId": "7d67f267-0fa1-44e6-8142-252801cf07fb",
+      "kind": "task",
+      "status": {
+        "state": "completed",
+        "timestamp": "2026-12-20T19:22:22.618+00:00"
+      },
+      "artifacts": [
+        {
+          "artifactId": "2134be8c-453b-4c1e-955c-6c4ab6759be1",
+          "name": "preuves_documentaires",
+          "parts": [
+            {
+              "kind": "data",
+              "data": {
+                "passages": [
+                  {
+                    "source": "Énoncé TP8 · p. 1",
+                    "version": 1,
+                    "texte": "{\"course\": \"AI Agentic\", \"day\": \"Monday\", \"start\": 9, \"end\": 12}"
+                  },
+                  {
+                    "source": "Énoncé TP8 · p. 1",
+                    "version": 1,
+                    "texte": "{\"course\": \"Machine Learning\", \"day\": \"Monday\", \"start\": 10, \"end\": 12}"
+                  },
+                  {
+                    "source": "Énoncé TP8 · p. 1",
+                    "version": 1,
+                    "texte": "{\"course\": \"Deep Learning\", \"day\": \"Tuesday\", \"start\": 14, \"end\": 17}"
+                  }
+                ],
+                "rows": [
+                  {
+                    "course": "AI Agentic",
+                    "day": "lundi",
+                    "start": "09:00",
+                    "end": "12:00",
+                    "confidence": 1,
+                    "raw": "AI Agentic Monday 9:00 12:00",
+                    "incertain": false,
+                    "source": "Énoncé TP8 · p. 1"
+                  },
+                  {
+                    "course": "Machine Learning",
+                    "day": "lundi",
+                    "start": "10:00",
+                    "end": "12:00",
+                    "confidence": 1,
+                    "raw": "Machine Learning Monday 10:00 12:00",
+                    "incertain": false,
+                    "source": "Énoncé TP8 · p. 1"
+                  },
+                  {
+                    "course": "Deep Learning",
+                    "day": "mardi",
+                    "start": "14:00",
+                    "end": "17:00",
+                    "confidence": 1,
+                    "raw": "Deep Learning Tuesday 14:00 17:00",
+                    "incertain": false,
+                    "source": "Énoncé TP8 · p. 1"
+                  }
+                ],
+                "etat": "documenté"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "url": "http://127.0.0.1:58036/a2a"
+}

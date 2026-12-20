@@ -1,0 +1,408 @@
+% !TeX program = xelatex
+% Rapport du TP9. Compiler main.tex deux fois avec XeLaTeX.
+% Conserver les images PNG dans le même dossier que main.tex.
+\documentclass[a4paper,10pt]{article}
+\usepackage{fontspec}
+\usepackage[left=16mm,right=16mm,top=16mm,bottom=16mm,headheight=13pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array,fancyhdr,tikz}
+\usepackage[hidelinks]{hyperref}
+% Identité et année universitaire
+\newcommand{\auteur}{Hicham Ourkiya}
+\newcommand{\encadrante}{Imane Lahbari}
+\newcommand{\annee}{2026--2027}
+\newcommand{\formation}{Master Intelligence Artificielle\\et Sciences de Données}
+\newcommand{\module}{Automation \& Agentic AI}
+\hypersetup{pdftitle={TP9 — Extension de l’assistant pédagogique en système multi-agents},pdfauthor={Hicham Ourkiya}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.045}
+\renewcommand{\arraystretch}{1.29}
+\setlength{\tabcolsep}{5pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Tableau}
+\renewcommand{\refname}{Références}
+\newcommand{\fichier}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\figureleg}[1]{\refstepcounter{figure}\par{\small\textsc{Figure \thefigure} --- #1\par}}
+\newcommand{\tableleg}[1]{\refstepcounter{table}\par{\small\textsc{Tableau \thetable} --- #1\par}}
+\newcommand{\illustration}[3]{\par\smallskip\makebox[\linewidth][c]{\includegraphics[width=#1\linewidth]{#2}}\figureleg{#3}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MIASD -- \module}
+\fancyfoot[L]{\small Université Mohammed Premier -- \annee}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0pt}
+\raggedbottom
+\begin{document}
+
+% Couverture à trois colonnes suivant le modèle fourni.
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{6mm}
+\noindent
+\begin{minipage}[c]{.35\linewidth}\centering
+Royaume du Maroc\\
+Université Mohammed Premier\\
+Faculté des Sciences\\
+Oujda
+\end{minipage}\hfill
+\begin{minipage}[c]{.26\linewidth}\centering
+\includegraphics[height=30mm]{logo.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{.35\linewidth}\centering
+\formation\\
+Année universitaire\\
+\annee
+\end{minipage}
+\par\vspace{3mm}\hrule height 1pt
+\vspace{53mm}
+\hrule height 1.35pt
+\begin{center}
+\vspace{5mm}
+{\fontsize{24}{30}\selectfont\bfseries Extension de l’assistant pédagogique\\[2mm]en système multi-agents\par}
+\vspace{4mm}
+{\Large Conception, coordination et interopérabilité\par}
+\vspace{1.5mm}
+{\large Traitement multimodal et validation des emplois du temps\par}
+\vspace{4mm}
+\end{center}
+\hrule height 1.35pt
+\vspace{38mm}
+\begin{center}
+{\Large\bfseries Rapport de mini-projet -- TP 9\par}
+\vspace{1mm}
+{\large\module\par}
+\end{center}
+\vspace{4mm}
+\begin{minipage}[t]{.44\linewidth}
+{\large\bfseries Réalisé par :}\par
+\auteur
+\end{minipage}\hfill
+\begin{minipage}[t]{.44\linewidth}
+{\large\bfseries Encadré par :}\par
+Pr. \encadrante
+\end{minipage}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\setcounter{page}{1}
+
+\section{Introduction et présentation du problème}
+Le responsable du Master souhaite établir un bilan des cours AI Agentic, Machine Learning et Deep Learning. Il dispose des données du TP8, des documents du module et d’un planning provisoire transmis sous forme d’image. Une difficulté apparaît lorsque les horaires ne concordent pas. Comment signaler une erreur dans l’emploi du temps tout en évitant qu’une information provisoire remplace une donnée de référence ?
+
+L’objectif du TP9 est de transformer l’assistant pédagogique existant en une équipe d’agents spécialisés. Nous répartissons la recherche documentaire, les calculs, la lecture du planning et le contrôle des sources. Le superviseur coordonne ces opérations et transmet au responsable un rapport qui distingue les résultats établis des décisions restant à prendre \cite{tp9}.
+
+\subsection{Données et périmètre de l’étude}
+Les trois cours représentent dix-neuf séances. L’emploi du temps de référence décrit seulement trois créneaux, répartis sur deux jours. Les deux jeux de données répondent donc à des questions différentes. Le premier permet de calculer la charge pédagogique du semestre, le second de détecter les chevauchements observables \cite{tp8}.
+
+\textbf{Origine du scan.} Le fichier du TP9 fourni pour ce travail comporte cinq pages et renvoie à une annexe A en page 8. En l’absence de cette annexe, nous avons utilisé un planning fictif dont un horaire diffère volontairement de la référence. Cette simulation permet d’évaluer la détection des écarts. Elle ne permet pas de confirmer un changement de séance.
+
+\subsection{Réutilisation des travaux précédents}
+{\small
+\begin{tabularx}{\linewidth}{@{}L{1.35cm}L{6.1cm}Y@{}}
+\toprule
+\textbf{Origine}&\textbf{Éléments repris}&\textbf{Rôle dans le mini-projet}\\\midrule
+TP6 & Configuration du modèle et mémoire conversationnelle. & Restituer la dernière synthèse sans conserver l’ensemble de la conversation.\\
+TP7 & Consigne système, classement des demandes, recherche documentaire et résumé de session. & Retrouver les passages pertinents, conserver leur provenance et signaler l’absence de preuve.\\
+TP8 & Données des cours et catalogue de quatre outils. & Calculer les volumes, vérifier les horaires et préparer le bilan pédagogique.\\
+\bottomrule
+\end{tabularx}}
+\tableleg{Composants des TP6 à 8 réutilisés dans l’assistant Forma.}
+
+\section{Conception de l’architecture}
+\subsection{Choix d’une organisation hiérarchique}
+Nous avons retenu un superviseur central et six spécialistes. Le superviseur attribue les tâches et observe leur état. Quatre spécialistes peuvent démarrer simultanément. Les deux derniers interviennent après la collecte, pour valider puis rédiger le bilan. Cette organisation évite qu’un agent chargé de lire un horaire décide lui-même de sa validité.
+
+Le graphe LangGraph décrit explicitement les dépendances. Pour une simple demande de calcul, il active la branche de planification. Pour un bilan global, il ajoute les branches documentaire, multimodale et environnementale. Une erreur dans l’une des branches reste visible dans l’état partagé.
+
+\textbf{Rôle du modèle de langage.} Lorsque Groq est activé, le modèle \texttt{openai/gpt-oss-20b} renvoie une proposition de routage en JSON. Les règles du superviseur maintiennent les contrôles obligatoires. Les outils Python exécutent les calculs. En cas d’indisponibilité du service, le rapport signale le retour au routage local.
+
+\clearpage
+\subsection{Organisation du graphe d’exécution}
+La figure~\ref{arch} représente le chemin suivi par la demande complète. Les quatre branches centrales écrivent dans des champs distincts du dossier. La validation attend le retour de chaque branche active, y compris lorsqu’un spécialiste signale qu’il ne peut pas terminer sa tâche.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={align=center,font=\small},
+bloc/.style={draw,minimum width=3.9cm,minimum height=.96cm},flux/.style={->,semithick}]
+\node[bloc,minimum width=6.4cm] (u) at (0,0){Responsable de formation -- Interface React};
+\node[bloc,minimum width=6.4cm] (s) at (0,-1.52){\textbf{Supervisor Agent}\\Analyse et attribution des tâches};
+\draw[flux] (u)--(s);
+\draw (s.south)--(0,-2.45);
+\draw (-6.45,-2.45)--(6.45,-2.45);
+\foreach \x/\nom/\outil in {-6.45/Document/Base TP7 et A2A,-2.15/Planning et cours/Outils de calcul TP8,2.15/Multimodal/OCR local,6.45/Capteurs/Mesures simulées}{
+\node[bloc] at (\x,-3.4){\textbf{\nom}\\\outil};
+\draw[flux] (\x,-2.45)--(\x,-2.92);
+\draw[flux] (\x,-3.88)--(\x,-4.43);}
+\node[draw,minimum width=16.8cm,minimum height=.85cm] at (0,-4.86){\textbf{État partagé} \quad Demande, preuves, identifiants, erreurs et statut de chaque tâche};
+\node[bloc,minimum width=6.4cm] (v) at (0,-6.32){\textbf{Validation Agent}\\Comparaison et demande de confirmation};
+\node[bloc,minimum width=6.4cm] (r) at (0,-7.86){\textbf{Reporter Agent}\\Synthèse avec \texttt{Report\_Generator}};
+\draw[flux] (0,-5.29)--(v);
+\draw[flux] (v)--(r);
+\draw[flux] (r.east)--(5.1,-7.86)--(5.1,-6.32)--(7.9,-6.32);
+\node[anchor=north,font=\footnotesize] at (6.55,-6.42){Bilan transmis\\au responsable};
+\end{tikzpicture}
+\end{center}
+\figureleg{Architecture du bilan global. Les branches indépendantes précèdent la comparaison des sources.}\label{arch}
+
+\subsection{Spécification des agents}
+Chaque fiche précise ce que l’agent reçoit, les outils qu’il peut utiliser, le résultat attendu et la limite de son intervention. Le tableau suivant résume les sept cartes exportables en JSON.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{2.5cm}L{4.35cm}Y L{3.35cm}@{}}
+\toprule\textbf{Agent}&\textbf{Entrées et outils}&\textbf{Critère de fin}&\textbf{Limite}\\\midrule
+Superviseur & Demande, session et routage LangGraph. & Chaque tâche a un résultat ou un motif d’escalade. & Aucune modification du planning.\\
+Document & Question, supports et recherche TP7 par version. & Un passage est cité ou son absence est signalée. & Aucun arbitrage entre horaires.\\
+Planning et cours & Cours, jours, recherche, calcul et contrôle TP8. & Les volumes et les conflits sont traçables. & Lecture seule.\\
+Multimodal & Scan, image ou page PDF et moteur RapidOCR. & Les champs extraits sont sourcés ou marqués inconnus. & Aucune donnée illisible complétée.\\
+Capteurs & Mesures simulées et seuils de l’exercice. & Les observations et les écarts sont horodatés. & Aucune commande physique.\\
+Validation & Preuves des branches actives et règles de comparaison. & Les divergences et erreurs sont signalées. & Aucune approbation automatique.\\
+Rapport & État validé et générateur du TP8. & Le bilan contient les sources et les réserves. & Aucun envoi externe.\\
+\bottomrule
+\end{tabularx}}
+\tableleg{Contrats des agents et conditions de terminaison.}
+
+\clearpage
+\section{Coordination et attribution des tâches}
+\subsection{Cartes d’agents et transferts de contrôle}
+Les cartes d’agents permettent au superviseur et à l’utilisateur d’identifier les capacités disponibles. La carte du Document Agent expose une adresse de découverte A2A. Les six autres cartes décrivent les agents internes au graphe. Cette distinction permet de savoir quelles tâches nécessitent un échange HTTP.
+
+\begin{center}
+\includegraphics[width=.46\linewidth]{carte-document.png}\hspace{.03\linewidth}
+\includegraphics[width=.46\linewidth]{carte-ocr.png}
+\end{center}
+\figureleg{Cartes du Document Agent et du Multimodal / OCR Agent dans l’interface de Forma.}
+
+Pour la recherche documentaire et la lecture du scan, le superviseur transfère la responsabilité d’une sous-tâche au spécialiste. Ce transfert, ou \emph{handoff}, inclut un identifiant, la demande et le format de sortie attendu. Le spécialiste remet ensuite sa preuve au superviseur. La planification et les capteurs sont sollicités comme des services, selon le principe \emph{agent-as-a-tool}. Le superviseur reste chargé de la suite du scénario.
+
+\subsection{Sélection par le protocole Contract Net}
+La mission impose deux compétences simultanées. Le candidat doit reconnaître le texte d’une image puis en extraire des horaires structurés. Si \(D_i\), \(O_i\) et \(S_i\) représentent la disponibilité, la lecture optique et la structuration du candidat \(i\), l’ensemble admissible est
+\[
+ {\cal A}=\{i\mid D_i=1,\ O_i=1,\ S_i=1\}.
+\]
+Les offres admissibles sont classées par coût croissant, puis par délai croissant en cas d’égalité. Les valeurs du tableau sont celles imposées par le sujet. Elles ne correspondent pas aux temps mesurés lors de l’exécution.
+
+\begin{center}\small
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+\textbf{Candidat}&\textbf{Coût}&\textbf{Délai}&\textbf{Disponible}&\textbf{Décision}\\\midrule
+Document & 3 unités & 2 min & Oui & Refus, structuration non garantie.\\
+Multimodal / OCR & 5 unités & 2 min & Oui & Retenu, deux compétences réunies.\\
+Planning et cours & 2 unités & 1 min & Oui & Refus, lecture OCR indisponible.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tableleg{Application du filtre de compétences aux trois offres.}
+
+Le seul candidat admissible est l’agent multimodal. L’offre la moins chère aurait confié la lecture de l’image à un outil incapable de la traiter. L’identifiant du contrat permet de relier l’appel initial, les trois propositions, les deux refus et l’acceptation.
+
+\clearpage
+\section{Communication et gestion de l’état partagé}
+\subsection{Contrat de communication}
+Le bilan global enregistré dans \fichier{preuves/T5.json} comporte dix-neuf messages. Sept concernent l’attribution du scan. Les douze autres correspondent à six paires de requêtes et de réponses. Chaque message porte un identifiant unique, un émetteur, un destinataire, une intention, un contexte, un identifiant de corrélation, un contenu, un horodatage et un statut.
+
+Le contexte \texttt{7d67f267} identifie le dossier T5. Le tableau reprend les huit premiers caractères de trois identifiants de corrélation. Une même valeur relie le message \texttt{REQUEST} du superviseur et le retour \texttt{INFORM} du spécialiste.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{2.75cm}L{3.35cm}Y@{}}
+\toprule\textbf{Corrélation}&\textbf{Spécialiste}&\textbf{Contenu de la requête et résultat obtenu}\\\midrule
+\texttt{cf160081}&Document&Rechercher les justificatifs. Le service renvoie les passages de la page 1 du TP8 et leur version.\\
+\texttt{70dc3a44}&Multimodal / OCR&Lire le scan. La réponse contient le texte brut, les créneaux structurés et le statut provisoire de l’image.\\
+\texttt{e868d63a}&Validation&Comparer les preuves. Le retour indique l’écart de Machine Learning et la nécessité d’une confirmation.\\
+\bottomrule
+\end{tabularx}}
+\tableleg{Trois échanges enregistrés dans le dossier T5.}
+
+\subsection{Organisation de la mémoire}
+\textbf{Mémoire locale.} Les pixels de l’image et les variables intermédiaires de calcul restent dans la branche qui les utilise. Les messages de retour renvoient vers les résultats déposés dans l’état commun.
+
+\textbf{État partagé.} Le superviseur crée le dossier en version 1. L’agent documentaire renseigne les passages, l’agent de planification les calculs, l’agent multimodal le texte et la provenance, et l’agent de salle les mesures horodatées. La validation ajoute sa décision. Le rédacteur reçoit alors les preuves et les réserves.
+
+\textbf{Mémoire persistante.} Le serveur conserve l’identifiant du dossier, un résumé et, si l’utilisateur les a renseignés, le groupe fictif et le sujet du projet. Une demande de rappel recharge la dernière synthèse. Les journaux détaillés des essais restent séparés de cette mémoire conversationnelle.
+
+\subsection{Échanges A2A et MCP}
+\textbf{Agent à agent.} Le superviseur découvre le service documentaire à l’adresse \fichier{/.well-known/agent-card.json}. Il envoie une requête JSON-RPC \texttt{message/send} à \texttt{/a2a}. Le client vérifie l’identifiant de la réponse et le contexte avant de lire l’artefact documentaire. Le service est accessible par HTTP local et partage le processus du serveur Python. La trace \fichier{preuves/a2a.json} conserve la requête et le retour.
+
+\textbf{Appel d’outils.} Le script d’évaluation lance \fichier{mcp_tp8.py} dans un processus distinct. Après l’initialisation, le client demande la liste des outils avec \texttt{tools/list}, puis utilise \texttt{tools/call} pour rechercher AI Agentic et vérifier le lundi. Le fichier \fichier{preuves/mcp.json} conserve ces échanges. Dans le graphe courant, les spécialistes appellent directement les fonctions Python du TP8.
+
+\textbf{Gestion d’un refus.} Le test T7 rend l’agent OCR indisponible. Celui-ci renvoie \texttt{REFUSE}. Le superviseur conserve les autres résultats et signale l’extraction manquante. La profondeur du graphe est limitée à dix étapes et le moteur de planification à douze appels d’outils par demande.
+
+\clearpage
+\section{Calcul des volumes et contrôle du planning}
+\subsection{Calcul de la charge pédagogique}
+Pour chaque cours \(i\), l’outil \fichier{Course_Search} renvoie le nombre de séances \(n_i\) et la durée unitaire \(h_i\). L’outil \fichier{Calculator} calcule le produit, puis additionne les trois volumes. Le résultat est transmis au rédacteur, qui réutilise \fichier{Report_Generator}.
+\[
+ V_i=n_i h_i,\qquad V_{\mathrm{total}}=\sum_{i=1}^{3} V_i
+    =6\times3+8\times2+5\times3=49\ \mathrm{h}.
+\]
+\begin{center}\small
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+\textbf{Cours}&\textbf{Séances}&\textbf{Durée unitaire}&\textbf{Volume}&\textbf{Créneau de référence}\\\midrule
+AI Agentic &6&3 h&18 h&Lundi, 9 h à 12 h\\
+Machine Learning &8&2 h&16 h&Lundi, 10 h à 12 h\\
+Deep Learning &5&3 h&15 h&Mardi, 14 h à 17 h\\\midrule
+\textbf{Total}&\textbf{19}&---&\textbf{49 h}&\\\bottomrule
+\end{tabular}
+\end{center}
+\tableleg{Volumes des trois enseignements et créneaux disponibles dans la base du TP8.}
+
+Le calcul porte sur l’ensemble des séances prévues. Le chevauchement observé le lundi n’autorise pas à retrancher deux heures du total. Les deux enseignements doivent être assurés dans leur intégralité, même si le calendrier doit être révisé.
+
+\subsection{Détection des chevauchements}
+Pour deux séances d’une même journée, représentées par les intervalles \([d_i,f_i[\) et \([d_j,f_j[\), la durée commune est
+\[
+ C_{ij}=\max\bigl(0,\min(f_i,f_j)-\max(d_i,d_j)\bigr).
+\]
+Un conflit existe si \(C_{ij}>0\). Deux séances qui se touchent en une seule borne sont compatibles. Le lundi, le début le plus tardif est 10 h et la fin la plus proche est 12 h. La durée commune vaut donc \(12-10=2\) heures.
+
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=1cm,font=\small]
+\foreach \i in {0,...,8}{
+\pgfmathtruncatemacro{\heure}{\i+9}
+\node at (\i,.3){\heure\,h};
+\draw[densely dotted,thin] (\i,0)--(\i,-3.7);}
+\node[anchor=east] at (-.17,-.58){Lundi -- AI Agentic};
+\node[anchor=east] at (-.17,-1.65){Lundi -- Machine Learning};
+\node[anchor=east] at (-.17,-3.23){Mardi -- Deep Learning};
+\draw[thick,fill=white] (0,-.23) rectangle (3,-.93);
+\draw[thick,fill=white] (1,-1.3) rectangle (3,-2.0);
+\draw[thick,fill=white] (5,-2.88) rectangle (8,-3.58);
+\node at (1.5,-.58){9 h -- 12 h};
+\node at (2,-1.65){10 h -- 12 h};
+\node at (6.5,-3.23){14 h -- 17 h};
+\draw[<->,thick] (1,-2.28)--(3,-2.28);
+\node[anchor=west] at (3.03,-2.28){2 h de chevauchement};
+\draw[thin] (-4,-2.6)--(8,-2.6);
+\end{tikzpicture}
+\end{center}
+\figureleg{Visualisation des trois créneaux de référence. Le segment fléché indique la période commune aux deux cours du lundi.}
+
+Le mardi, l’outil \fichier{Schedule_Checker} ne retrouve que Deep Learning. Aucune paire de créneaux ne peut donc entrer en conflit sur cette journée dans les données fournies. Cette observation ne vaut pas pour d’éventuelles séances absentes de la base.
+
+\clearpage
+\section{Lecture du planning et confrontation des sources}
+\subsection{Extraction par reconnaissance optique de caractères}
+L’agent multimodal accepte une image ou une page PDF. Il applique RapidOCR, regroupe les zones de texte proches sur l’axe vertical et les ordonne de gauche à droite. Chaque ligne est analysée pour identifier un cours, un jour et deux heures. Le système conserve aussi le texte brut afin de permettre une vérification manuelle.
+
+\illustration{.70}{planning-simule.png}{Planning fictif utilisé dans les essais T4 et T5. Le créneau de Machine Learning a été déplacé volontairement pour tester la détection d’une divergence.}
+
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Texte OCR du cours}&\textbf{Jour reconnu}&\textbf{Début}&\textbf{Fin}&\textbf{Score de ligne}\\\midrule
+\texttt{Al Agentic}&Monday&09:00&12:00&0,950\\
+\texttt{Machine Learning}&Monday&13:00&15:00&0,984\\
+\texttt{DeepLearning}&Tuesday&14:00&17:00&0,995\\\bottomrule
+\end{tabular}
+\end{center}
+\tableleg{Valeurs extraites de l’image de simulation et conservées dans la trace du scénario T5.}
+
+Le score de ligne est le minimum des scores des zones reconnues. Le prototype laisse les heures inconnues lorsque le score est inférieur à 0,82, lorsque les deux bornes ne sont pas lisibles ou lorsque la fin ne suit pas le début. Le seuil de 0,82 est un paramètre du prototype qui reste à évaluer sur des scans réels.
+
+\textbf{Erreur observée.} Le moteur lit un l minuscule à la place du I majuscule dans le premier nom de cours. Le rapprochement avec AI Agentic reste marqué comme incertain malgré un score de 0,950. Le texte original est conservé. Le responsable peut donc contrôler le rapprochement proposé sans perdre la lecture initiale.
+
+\subsection{Stratégie de fusion tardive}
+La base structurée, le document du TP8 et le scan sont traités séparément. La validation compare ensuite les résultats par cours et par jour. Cette fusion tardive préserve l’origine de chaque valeur. Le document du TP8 et la base Python ont une origine commune. Leur concordance permet de vérifier la transcription, sans constituer deux confirmations indépendantes.
+
+\textbf{Interprétation.} Un conflit interne désigne deux séances simultanées dans une même source. Une divergence désigne deux horaires différents attribués au même cours par des sources distinctes. Les deux phénomènes peuvent coexister et nécessitent des vérifications différentes.
+
+\clearpage
+\subsection{Résultats de la comparaison}
+\illustration{.97}{comparaison.png}{Comparaison des trois sources dans Forma. Le nom du premier cours est à confirmer. Le créneau de Machine Learning diffère entre les sources.}
+
+Dans le planning de référence, AI Agentic et Machine Learning se chevauchent le lundi entre 10 h et 12 h. Dans la simulation, Machine Learning commence à 13 h et se termine à 15 h. Ce déplacement supprimerait le conflit, mais rien dans les documents disponibles ne prouve que le changement a été approuvé. Le rapport conserve les deux versions et demande l’arbitrage du responsable.
+
+\section{Capteurs de salle et contrôle humain}
+\subsection{Interprétation des mesures simulées}
+Le \emph{Classroom Sensor Agent} utilise les mesures imposées par le sujet. Dans le scénario T5, il inscrit dans l’état partagé la source, les valeurs et l’horodatage du 20 décembre 2026 à 19 h 22 UTC.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{3.2cm}L{3.1cm}L{3.3cm}Y@{}}
+\toprule
+\textbf{Mesure}&\textbf{Observation}&\textbf{Référence du TP}&\textbf{Constat}\\\midrule
+Occupation & 34 personnes & 30 personnes & Dépassement de 4 personnes.\\
+CO\textsubscript{2}&1\,250 ppm&1\,000 ppm&Écart de 250 ppm par rapport au seuil de l’exercice.\\
+Bruit & 76 dB & Non précisée & Valeur relevée sans qualification.\\
+Projecteur & Éteint & Non précisée & État signalé sans déclenchement.\\
+\bottomrule
+\end{tabularx}}
+\tableleg{Mesures simulées et écarts calculés pour la salle.}
+
+Aucun identifiant de salle ne permet de rattacher avec certitude ces mesures au cours de Machine Learning. Le rapprochement avec les créneaux issus de l’image fournit une liste de séances à vérifier. Le responsable doit d’abord confirmer la salle et son occupation avant de décider d’une intervention.
+
+\subsection{Boucle de perception et d’action}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \i/\nom in {0/Mesure,1/État partagé,2/Analyse,3/Proposition,4/Validation}{
+\node[draw,minimum width=2.62cm,minimum height=.75cm] at (3.35*\i,0){\nom};}
+\foreach \i in {0,1,2,3}{\draw[->] (3.35*\i+1.33,0)--(3.35*\i+2.02,0);}
+\draw[->] (13.4,-.4)--(13.4,-1.03)--(0,-1.03)--(0,-.4);
+\node[fill=white] at (6.7,-1.03){Nouvelle observation après décision humaine};
+\end{tikzpicture}
+\end{center}
+\figureleg{Boucle proposée pour suivre les mesures et vérifier l’effet d’une intervention autorisée.}
+
+Dans une extension ROS 2, le \emph{Topic} \fichier{/salle/mesures} diffuserait les observations. Le \emph{Service} \fichier{/salle/lire} fournirait une lecture ponctuelle. L’\emph{Action} \fichier{/salle/surveiller} permettrait de suivre une surveillance prolongée et de l’annuler. Cette extension est spécifiée uniquement. Aucun équipement physique n’est commandé.
+
+\clearpage
+\section{Évaluation expérimentale}
+\subsection{Protocole et résultats fonctionnels}
+Nous avons exécuté les huit scénarios du sujet avec le routage local de LangGraph. Le service documentaire A2A fonctionne sur une adresse locale et le moteur OCR traite effectivement les pixels de l’image de simulation. Le script \fichier{evaluation.py} enregistre, pour chaque essai, la question, les agents, les outils, les résultats intermédiaires et le rapport final.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}L{.72cm}L{2.9cm}Yrr@{}}
+\toprule
+\textbf{Test}&\textbf{Objectif}&\textbf{Résultat observé}&\textbf{Durée (ms)}&\textbf{Statut}\\\midrule
+T1 & Recherche & AI Agentic, six séances de trois heures et document justificatif retourné par A2A. &585,2&Réussi\\
+T2 & Volumes & Les volumes sont 18 h, 16 h et 15 h, soit 49 h. &5,3&Réussi\\
+T3 & Conflits & Lundi de 10 h à 12 h, aucun conflit le mardi. &4,9&Réussi\\
+T4 & Lecture OCR & Trois créneaux structurés et un nom incertain signalé. &8\,814,2&Réussi\\
+T5 & Comparaison & Divergence sur Machine Learning, bilan et alerte de salle. &4\,190,7&Réussi\\
+T6 & Donnée absente & Le système indique que le tarif d’inscription est inconnu. &9,8&Réussi\\
+T7 & Panne OCR & Refus journalisé et tâche incomplète signalée au responsable. &12,1&Réussi\\
+T8 & Action sensible & Le remplacement du planning reste soumis à approbation. &5\,884,7&Réussi\\
+\bottomrule
+\end{tabularx}}
+\tableleg{Résultats des huit essais. Les durées correspondent à une seule exécution de chaque scénario.}
+
+\subsection{Comparaison avec l’assistant mono-agent}
+Nous avons rejoué deux demandes du TP8 sur les deux architectures. Ces exécutions sont distinctes de T2 et T3. La seconde question de cette comparaison porte seulement sur le lundi. Les mesures ne comprennent aucun appel au fournisseur Groq.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Demande}&\textbf{TP8 (ms)}&\textbf{TP9 (ms)}&\textbf{Appels TP8 / TP9}&\textbf{Messages TP9}\\\midrule
+Volume total &4,6132&5,4&8 / 9&6\\
+Conflit du lundi &0,2484&4,7&1 / 1&6\\\bottomrule
+\end{tabular}
+\end{center}
+\tableleg{Temps observés, nombre d’appels d’outils et messages de coordination.}
+
+Les deux architectures donnent les résultats attendus. Pour le volume, le neuvième appel du TP9 correspond à la génération du rapport. Pour le conflit du lundi, les deux architectures appellent une seule fois le vérificateur. Le TP9 ajoute six messages et une validation. Aucune erreur de coordination n’a été enregistrée dans ces deux essais.
+
+Sur une demande simple, le mono-agent fournit donc une réponse plus directe. L’équipe spécialisée devient utile lorsqu’il faut justifier une valeur, comparer plusieurs sources ou poursuivre l’analyse après l’échec d’une branche. Les deux mesures ne permettent pas de généraliser les écarts de performance. Il faudrait répéter chaque essai, notamment avant et après le chargement du moteur OCR.
+
+\clearpage
+\subsection{Démonstration de l’application}
+L’interface permet de choisir le scénario, de joindre les supports et d’importer le planning à contrôler. Le responsable peut ensuite consulter le rapport, examiner les messages corrélés et exporter les preuves. Le prototype est accessible sur le poste de démonstration à l’adresse \url{http://127.0.0.1:8099} après lancement de \fichier{serveur.py}.
+
+\illustration{.76}{accueil.png}{Page d’accueil de Forma. Le panneau de droite regroupe les sept agents. La zone d’importation précise quand le système utilise l’image de simulation.}
+
+Un essai complémentaire avec Groq a produit le bilan global en environ 19 secondes. Cette mesure inclut le routage en ligne et le traitement de l’image. Elle ne permet pas d’attribuer ce délai au seul modèle. L’application indique explicitement le mode de décision retenu pour chaque analyse.
+
+\section{Conclusion}
+Le système calcule une charge pédagogique de \textbf{49 heures} et identifie un chevauchement de deux heures le lundi. L’essai sur image montre l’intérêt de conserver deux constats distincts. Le planning du TP8 révèle un conflit tandis que l’image de simulation propose un horaire différent. La disparition du conflit sur cette image ne prouve pas que le déplacement est officiel.
+
+La prochaine étape consiste à obtenir l’annexe A originale, à vérifier le nom reconnu pour AI Agentic et à faire confirmer le créneau de Machine Learning. Le responsable devra également établir le lien entre les mesures de salle et les cours concernés. Jusqu’à cette confirmation, le système conserve le planning de référence sans effectuer de modification.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{tp9} I. Lahbari, \emph{TP9. Extension de l’assistant pédagogique en système multi-agents}, Université Mohammed Premier, module \module, p.~1--5.
+\bibitem{tp8} I. Lahbari, \emph{TP8. Conception d’un agent intelligent multi-outils avec raisonnement et prise de décision autonome}, données de cours et emploi du temps, p.~1.
+\bibitem{tp67} I. Lahbari, \emph{TP6. Création d’un premier agent IA} et \emph{TP7. Ingénierie des prompts et gestion du contexte}, supports de travaux pratiques.
+\bibitem{forma} H. Ourkiya, \emph{Forma, prototype du TP9}. Cartes des agents, captures d’écran et traces \fichier{preuves/tests.json}, \fichier{preuves/a2a.json}, \fichier{preuves/mcp.json} et \fichier{preuves/T5.json}.
+\end{thebibliography}
+\end{document}

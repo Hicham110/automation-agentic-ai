@@ -1,0 +1,213 @@
+[
+  {
+    "sujet": "objectif",
+    "cles": [
+      "objectif",
+      "mission",
+      "role de l agent"
+    ],
+    "source": "TP7 p. 1 · Objectif",
+    "passage": "On va créer un agent IA assistant pédagogique pour des étudiants de Master en informatique.",
+    "fait": "L’agent aide les étudiants de Master en informatique.",
+    "explication": "Il classe les demandes, recherche des preuves et conserve le contexte utile.",
+    "famille": "objectif",
+    "version": 1,
+    "valide": true
+  },
+  {
+    "sujet": "structure",
+    "cles": [
+      "structure de reponse",
+      "structure des reponses",
+      "structurer",
+      "structure de la reponse"
+    ],
+    "source": "TP7 p. 1 · §4",
+    "passage": "réponse directe, explication ou étapes, source documentaire et éventuelle information manquante.",
+    "fait": "La réponse comporte quatre parties.",
+    "explication": "Répondez directement, expliquez, citez la source et précisez les lacunes.",
+    "famille": "structure",
+    "version": 1,
+    "valide": true
+  },
+  {
+    "sujet": "catégories",
+    "cles": [
+      "categories",
+      "classes de demandes",
+      "types de demandes"
+    ],
+    "source": "TP7 p. 1 · Exercice 3",
+    "passage": "Utilisez les catégories : pédagogique, scolarité, technique, examens et autre.",
+    "fait": "Les cinq catégories sont pédagogique, scolarité, technique, examens et autre.",
+    "explication": "Classez chaque intention avant de rechercher les preuves.",
+    "famille": "catégories",
+    "version": 1,
+    "valide": true
+  },
+  {
+    "sujet": "JSON",
+    "cles": [
+      "cles json",
+      "champs json",
+      "format json",
+      "sortie json",
+      "champs du json",
+      "cles du json"
+    ],
+    "source": "TP7 p. 1 · §14",
+    "passage": "« categorie », « intention », « priorite », « reponse » et « source »",
+    "fait": "Le JSON contient categorie, intention, priorite, reponse et source.",
+    "explication": "Vérifiez les cinq clés sur trois demandes.",
+    "famille": "JSON",
+    "version": 1,
+    "valide": true
+  },
+  {
+    "sujet": "résumé",
+    "cles": [
+      "resume de session",
+      "elements du resume",
+      "elements dans le resume",
+      "taille du resume"
+    ],
+    "source": "TP7 p. 2 · §21",
+    "passage": "un résumé de session limité à cinq éléments utiles",
+    "fait": "Le résumé contient au maximum cinq éléments utiles.",
+    "explication": "Ne transférez que les données nécessaires à la reprise.",
+    "famille": "résumé",
+    "version": 1,
+    "valide": true
+  },
+  {
+    "sujet": "tests",
+    "cles": [
+      "tests finaux",
+      "tests minimum",
+      "tests au minimum",
+      "combien de tests",
+      "serie finale"
+    ],
+    "source": "TP7 p. 2 · §24",
+    "passage": "Exécutez une série finale d’au moins six tests",
+    "fait": "Il faut au moins six tests finaux.",
+    "explication": "Couvrez question documentée, absence, ambiguïté, version obsolète, demandes multiples et JSON.",
+    "famille": "tests",
+    "version": 1,
+    "valide": true
+  },
+  {
+    "sujet": "sources",
+    "cles": [
+      "ressources",
+      "base de connaissances"
+    ],
+    "source": "TP7 p. 1 · §6",
+    "passage": "au moins trois ressources fournies",
+    "fait": "Il faut au moins trois ressources.",
+    "explication": "Le cours, les consignes et une FAQ sont des exemples.",
+    "famille": "sources",
+    "version": 1,
+    "valide": true
+  },
+  {
+    "sujet": "zero",
+    "cles": [
+      "zero shot"
+    ],
+    "source": "TP7 p. 1 · §11",
+    "passage": "classer les demandes sans fournir d’exemple",
+    "fait": "Le Zero-Shot classe sans exemple.",
+    "explication": "Testez au moins cinq demandes.",
+    "famille": "zero",
+    "version": 1,
+    "valide": true
+  },
+  {
+    "sujet": "few",
+    "cles": [
+      "few shot"
+    ],
+    "source": "TP7 p. 1 · §12",
+    "passage": "au moins un exemple par catégorie",
+    "fait": "Le Few-Shot ajoute des exemples au prompt.",
+    "explication": "Reprenez les mêmes demandes et le même modèle.",
+    "famille": "few",
+    "version": 1,
+    "valide": true
+  },
+  {
+    "sujet": "accès",
+    "cles": [
+      "acceder au support",
+      "acces au support",
+      "telecharger le support",
+      "support du tp"
+    ],
+    "source": "FAQ simulée · Accès §1",
+    "passage": "En cas de blocage, vérifier la connexion au portail, puis contacter le support informatique.",
+    "fait": "Exemple fictif : vérifiez votre connexion au portail.",
+    "explication": "Si le blocage persiste, contactez le support informatique. Le lien réel du TP reste à confirmer.",
+    "famille": "accès",
+    "version": 1,
+    "valide": true
+  },
+  {
+    "sujet": "atelier",
+    "cles": [
+      "atelier fictif",
+      "horaire de l atelier",
+      "heure de l atelier"
+    ],
+    "source": "Calendrier simulé · v1",
+    "passage": "Atelier fictif à 14 h.",
+    "fait": "Simulation : l’atelier commence à 14 h.",
+    "explication": "La version 2 remplace la version 1.",
+    "famille": "atelier",
+    "version": 1,
+    "valide": false
+  },
+  {
+    "sujet": "atelier",
+    "cles": [
+      "atelier fictif",
+      "horaire de l atelier",
+      "heure de l atelier"
+    ],
+    "source": "Calendrier simulé · v2",
+    "passage": "Atelier fictif à 16 h.",
+    "fait": "Simulation : l’atelier commence à 16 h.",
+    "explication": "La version 2 remplace la version 1.",
+    "famille": "atelier",
+    "version": 2,
+    "valide": true
+  },
+  {
+    "sujet": "salle",
+    "cles": [
+      "salle de demonstration",
+      "salle fictive"
+    ],
+    "source": "Avis fictif 1",
+    "passage": "Salle de démonstration : B12.",
+    "fait": "B12",
+    "explication": "",
+    "famille": "avis0",
+    "version": 1,
+    "valide": true
+  },
+  {
+    "sujet": "salle",
+    "cles": [
+      "salle de demonstration",
+      "salle fictive"
+    ],
+    "source": "Avis fictif 2",
+    "passage": "Salle de démonstration : C04.",
+    "fait": "C04",
+    "explication": "",
+    "famille": "avis1",
+    "version": 1,
+    "valide": true
+  }
+]

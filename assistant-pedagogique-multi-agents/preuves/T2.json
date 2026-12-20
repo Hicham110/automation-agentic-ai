@@ -1,0 +1,271 @@
+{
+  "contexte": "c2c3eafe-535d-46a0-ae7c-f21b8af87a00",
+  "question": "Quel est le volume horaire de chaque cours et le total des trois cours ?",
+  "plan": {
+    "agents": [
+      "planning"
+    ],
+    "routes": {
+      "planning": "21806a06-0d20-43f4-a57c-a221a32a7356"
+    },
+    "modele": "Règles locales",
+    "erreur": null,
+    "categorie": "pédagogique",
+    "sensible": false,
+    "cours": [
+      "AI Agentic",
+      "Machine Learning",
+      "Deep Learning"
+    ],
+    "jours": [],
+    "volume": true,
+    "global_": false
+  },
+  "contrat": {},
+  "messages": [
+    {
+      "messageId": "21806a06-0d20-43f4-a57c-a221a32a7356",
+      "sender": "supervisor",
+      "receiver": "planning",
+      "performative": "REQUEST",
+      "contextId": "c2c3eafe-535d-46a0-ae7c-f21b8af87a00",
+      "correlationId": "21806a06-0d20-43f4-a57c-a221a32a7356",
+      "content": {
+        "taskId": "07844aff-2616-42c3-a58d-6572508e5987",
+        "mode": "agent-as-a-tool",
+        "question": "Quel est le volume horaire de chaque cours et le total des trois cours ?",
+        "format": "Volumes, total et conflits calculés"
+      },
+      "timestamp": "2026-12-20T19:22:13.733+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "6e67c962-2245-40f8-bca7-577889510a33",
+      "sender": "planning",
+      "receiver": "supervisor",
+      "performative": "INFORM",
+      "contextId": "c2c3eafe-535d-46a0-ae7c-f21b8af87a00",
+      "correlationId": "21806a06-0d20-43f4-a57c-a221a32a7356",
+      "content": {
+        "taskId": "07844aff-2616-42c3-a58d-6572508e5987",
+        "preuve": "TP8 · courses et schedule",
+        "resultat": "donnees.planning"
+      },
+      "timestamp": "2026-12-20T19:22:13.735+00:00",
+      "status": "terminé"
+    },
+    {
+      "messageId": "b6dbf830-a703-48f6-aaef-a2012580897e",
+      "sender": "supervisor",
+      "receiver": "validation",
+      "performative": "REQUEST",
+      "contextId": "c2c3eafe-535d-46a0-ae7c-f21b8af87a00",
+      "correlationId": "b6dbf830-a703-48f6-aaef-a2012580897e",
+      "content": {
+        "taskId": "c7db1a77-3b1b-4877-b588-fdee9b2d6a03",
+        "dependances": [
+          "planning"
+        ],
+        "format": "écarts et escalades"
+      },
+      "timestamp": "2026-12-20T19:22:13.735+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "21978526-c86d-473b-b072-5a05cab30a72",
+      "sender": "validation",
+      "receiver": "supervisor",
+      "performative": "INFORM",
+      "contextId": "c2c3eafe-535d-46a0-ae7c-f21b8af87a00",
+      "correlationId": "b6dbf830-a703-48f6-aaef-a2012580897e",
+      "content": {
+        "comparaison": [],
+        "alertes": [],
+        "erreurs": [],
+        "decision": "Lecture seule",
+        "modification": false
+      },
+      "timestamp": "2026-12-20T19:22:13.736+00:00",
+      "status": "terminé"
+    },
+    {
+      "messageId": "cad28157-8080-4d33-8e15-36a93a1493ca",
+      "sender": "supervisor",
+      "receiver": "reporter",
+      "performative": "REQUEST",
+      "contextId": "c2c3eafe-535d-46a0-ae7c-f21b8af87a00",
+      "correlationId": "cad28157-8080-4d33-8e15-36a93a1493ca",
+      "content": {
+        "taskId": "10ee7026-a2c5-4d83-b47a-d6543f7468ec",
+        "format": "rapport sourcé",
+        "preuve": "donnees.validation"
+      },
+      "timestamp": "2026-12-20T19:22:13.736+00:00",
+      "status": "envoyé"
+    },
+    {
+      "messageId": "7a93983a-4180-4cda-8941-a0302186c9dc",
+      "sender": "reporter",
+      "receiver": "supervisor",
+      "performative": "INFORM",
+      "contextId": "c2c3eafe-535d-46a0-ae7c-f21b8af87a00",
+      "correlationId": "cad28157-8080-4d33-8e15-36a93a1493ca",
+      "content": {
+        "preuve": "rapport",
+        "format": "texte"
+      },
+      "timestamp": "2026-12-20T19:22:13.737+00:00",
+      "status": "terminé"
+    }
+  ],
+  "taches": {
+    "supervisor": {
+      "status": "collecté",
+      "source": "Règles locales"
+    },
+    "planning": {
+      "status": "terminé",
+      "debut": "2026-12-20T19:22:13.734+00:00",
+      "fin": "2026-12-20T19:22:13.735+00:00",
+      "id": "07844aff-2616-42c3-a58d-6572508e5987"
+    },
+    "validation": {
+      "status": "terminé",
+      "fin": "2026-12-20T19:22:13.736+00:00"
+    },
+    "reporter": {
+      "status": "terminé",
+      "outils": [
+        "Report_Generator"
+      ],
+      "fin": "2026-12-20T19:22:13.737+00:00"
+    }
+  },
+  "donnees": {
+    "planning": {
+      "volumes": {
+        "AI Agentic": 18.0,
+        "Machine Learning": 16.0,
+        "Deep Learning": 15.0
+      },
+      "total": 49.0,
+      "checks": [],
+      "extrait": "AI Agentic · Master · 6 séances de 3 h = 18 h\nMachine Learning · Master · 8 séances de 2 h = 16 h\nDeep Learning · Master · 5 séances de 3 h = 15 h\nVolume horaire total : 49 h.",
+      "trace": [
+        {
+          "outil": "Course_Search",
+          "entrees": {
+            "name": "AI Agentic"
+          },
+          "resultat": {
+            "name": "AI Agentic",
+            "sessions": 6,
+            "hours_per_session": 3,
+            "level": "Master"
+          }
+        },
+        {
+          "outil": "Calculator",
+          "entrees": {
+            "operation": "multiplication",
+            "a": 6,
+            "b": 3
+          },
+          "resultat": 18.0
+        },
+        {
+          "outil": "Course_Search",
+          "entrees": {
+            "name": "Machine Learning"
+          },
+          "resultat": {
+            "name": "Machine Learning",
+            "sessions": 8,
+            "hours_per_session": 2,
+            "level": "Master"
+          }
+        },
+        {
+          "outil": "Calculator",
+          "entrees": {
+            "operation": "multiplication",
+            "a": 8,
+            "b": 2
+          },
+          "resultat": 16.0
+        },
+        {
+          "outil": "Calculator",
+          "entrees": {
+            "operation": "addition",
+            "a": 18.0,
+            "b": 16.0
+          },
+          "resultat": 34.0
+        },
+        {
+          "outil": "Course_Search",
+          "entrees": {
+            "name": "Deep Learning"
+          },
+          "resultat": {
+            "name": "Deep Learning",
+            "sessions": 5,
+            "hours_per_session": 3,
+            "level": "Master"
+          }
+        },
+        {
+          "outil": "Calculator",
+          "entrees": {
+            "operation": "multiplication",
+            "a": 5,
+            "b": 3
+          },
+          "resultat": 15.0
+        },
+        {
+          "outil": "Calculator",
+          "entrees": {
+            "operation": "addition",
+            "a": 34.0,
+            "b": 15.0
+          },
+          "resultat": 49.0
+        }
+      ],
+      "rows": [
+        {
+          "course": "AI Agentic",
+          "day": "lundi",
+          "start": "09:00",
+          "end": "12:00"
+        },
+        {
+          "course": "Machine Learning",
+          "day": "lundi",
+          "start": "10:00",
+          "end": "12:00"
+        },
+        {
+          "course": "Deep Learning",
+          "day": "mardi",
+          "start": "14:00",
+          "end": "17:00"
+        }
+      ],
+      "source": "TP8 · courses et schedule"
+    },
+    "validation": {
+      "comparaison": [],
+      "alertes": [],
+      "erreurs": [],
+      "decision": "Lecture seule",
+      "modification": false
+    }
+  },
+  "rapport": "BILAN PÉDAGOGIQUE · MASTER IA\nQuel est le volume horaire de chaque cours et le total des trois cours ?\nAgents : supervisor, planning, validation, reporter\n\nVolumes et conflits · TP8\nBilan du Master\nAI Agentic : 18 h\nMachine Learning : 16 h\nDeep Learning : 15 h\nVolume horaire total : 49 h.\n\n\nContrôle et décisions\nErreurs ou tâches incomplètes : aucune\nLecture seule. Aucune écriture dans le planning.",
+  "memoire": {},
+  "duree_ms": 5.3,
+  "version": 1
+}
