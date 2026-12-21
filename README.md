@@ -1,6 +1,6 @@
 # Automation & Agentic AI
 
-Cinq projets Python consacrés aux assistants pédagogiques. Chaque dossier contient un notebook, une application et des tests.
+Six projets Python consacrés aux assistants pédagogiques. Chaque dossier contient un notebook, une application et des tests.
 
 ## [Premier agent IA](premier-agent-ia/)
 
@@ -21,6 +21,10 @@ Un superviseur LangGraph coordonne sept agents pour comparer des plannings, lire
 ## [Mémoire avancée, RAG et apprentissage continu](memoire-avancee-rag-et-apprentissage-continu/)
 
 Le moteur combine BM25, vecteurs locaux et fusion RRF. Les réponses sont contrôlées à partir des sources et de leurs versions.
+
+## [Évaluer, sécuriser et surveiller un agent intelligent](evaluer-securiser-et-surveiller-un-agent-intelligent/)
+
+Le tableau de bord React présente les réponses sourcées, les contrôles de permissions et la trace des appels lors d’une panne simulée. [Lire le rapport d’audit](evaluer-securiser-et-surveiller-un-agent-intelligent/Rapport_TP11.pdf).
 
 ## Démarrage
 
